@@ -66,34 +66,34 @@ window.certData = {
     },
     "oracle": {
         title: "Agentic AI Certified Foundations Associate",
-        issuer: "Oracle",
-        date: "July 2026",
-        imgUrl: "certs/aws_cert.png",
-        pdfUrl: "certs/aws_cert.pdf",
+        issuer: "Oracle University",
+        date: "July 22, 2026 (Valid thru July 22, 2028)",
+        imgUrl: "certs/oracle_cert.png",
+        pdfUrl: "certs/oracle_cert.pdf",
         verifyUrl: "https://www.linkedin.com/in/mukesh-chouhan-a65b12255/",
         iconClass: "fa-solid fa-robot",
         iconWrapClass: "ai",
         skills: ["Agentic AI Workflows", "Generative AI Foundations", "Large Language Models (LLMs)", "Oracle Cloud Infrastructure (OCI)", "Autonomous Agents"],
-        summary: "Certifies understanding of autonomous AI agents, prompt engineering, multi-agent coordination, and deploying generative AI solutions on Oracle Cloud Infrastructure."
+        summary: "Official eCertificate awarded to Mukesh Chouhan by Oracle Corporation (Gary N. Miller, EVP CSS). Validates foundational understanding of Autonomous AI Agents, LLM orchestration, and Oracle Cloud Infrastructure."
     },
     "hackviser": {
-        title: "Certified Cybersecurity Foundations",
+        title: "Certified Cybersecurity Foundations (CORE)",
         issuer: "Hackviser",
-        date: "July 2026",
-        imgUrl: "certs/infosys_cyber_cert.png",
-        pdfUrl: "certs/infosys_cyber_cert.pdf",
-        verifyUrl: "https://www.linkedin.com/in/mukesh-chouhan-a65b12255/",
+        date: "July 10, 2026 (Cert ID: HV-CORE-L0WZGEM2)",
+        imgUrl: "certs/hackviser_cert.png",
+        pdfUrl: "certs/hackviser_cert.pdf",
+        verifyUrl: "https://hackviser.com/verify?id=HV-CORE-L0WZGEM2",
         iconClass: "fa-solid fa-shield-virus",
         iconWrapClass: "security",
         skills: ["Penetration Testing", "Vulnerability Assessment", "Network Defense", "Linux Exploitation", "Ethical Hacking Methodologies"],
-        summary: "Demonstrates practical competence in offensive security, vulnerability discovery, network packet analysis, and system hardening."
+        summary: "Official Certification awarded to Mukesh Chouhan by Sadican Ustun (CEO, Hackviser). Demonstrates practical competence in cybersecurity training modules, penetration testing, and security exercises."
     },
     "tata": {
         title: "Cybersecurity Analyst Job Simulation",
         issuer: "TATA Forage",
         date: "July 2026",
-        imgUrl: "certs/cloud_tech_intern_cert.png",
-        pdfUrl: "certs/cloud_tech_intern_cert.pdf",
+        imgUrl: "certs/hackviser_cert.png",
+        pdfUrl: "certs/hackviser_cert.pdf",
         verifyUrl: "https://www.linkedin.com/in/mukesh-chouhan-a65b12255/",
         iconClass: "fa-solid fa-user-gear",
         iconWrapClass: "analyst",
@@ -288,7 +288,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     gsap.ticker.lagSmoothing(0);
 
-    // 3. Section Reveal Animations: Opacity 0 -> 1, Y 80px -> 0, Scale 0.96 -> 1, Blur 8px -> 0
+    // 3. Section Reveal Animations
     document.querySelectorAll('.section').forEach(sec => {
         gsap.fromTo(sec, 
             { opacity: 0, y: 80, scale: 0.96, filter: 'blur(8px)' },
