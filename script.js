@@ -2,6 +2,26 @@
    Mukesh Chouhan Portfolio - Cinematic 3D Page Turn & Navigation Engine
    ========================================================================== */
 
+// Global Mobile Menu Toggle Handler
+window.toggleMobileMenu = function() {
+    const navMenu = document.getElementById('nav-menu');
+    const mobileToggle = document.getElementById('mobile-toggle');
+    if (!navMenu) return;
+
+    navMenu.classList.toggle('active');
+
+    if (mobileToggle) {
+        const icon = mobileToggle.querySelector('i');
+        if (icon) {
+            if (navMenu.classList.contains('active')) {
+                icon.className = 'fa-solid fa-xmark';
+            } else {
+                icon.className = 'fa-solid fa-bars';
+            }
+        }
+    }
+};
+
 // 1. Certificate Data Dictionary for ALL 8 Verified Certifications
 window.certData = {
     "aws": {
@@ -394,6 +414,11 @@ document.addEventListener('DOMContentLoaded', () => {
             const navMenu = document.getElementById('nav-menu');
             if (navMenu && navMenu.classList.contains('active')) {
                 navMenu.classList.remove('active');
+                const mobileToggle = document.getElementById('mobile-toggle');
+                if (mobileToggle) {
+                    const icon = mobileToggle.querySelector('i');
+                    if (icon) icon.className = 'fa-solid fa-bars';
+                }
             }
 
             const isScrollingDown = targetSection.getBoundingClientRect().top > 0;
@@ -726,22 +751,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 16. Mobile Menu Toggle
-    const mobileToggle = document.getElementById('mobile-toggle');
-    const navMenu = document.getElementById('nav-menu');
-    if (mobileToggle && navMenu) {
-        mobileToggle.addEventListener('click', () => {
-            navMenu.classList.toggle('active');
-            const icon = mobileToggle.querySelector('i');
-            if (navMenu.classList.contains('active')) {
-                icon.className = 'fa-solid fa-xmark';
-            } else {
-                icon.className = 'fa-solid fa-bars';
-            }
-        });
-    }
-
-    // 17. VanillaTilt
+    // 16. VanillaTilt
     if (typeof VanillaTilt !== 'undefined') {
         VanillaTilt.init(document.querySelectorAll('[data-tilt]'), {
             max: 12,
