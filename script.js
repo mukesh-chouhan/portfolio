@@ -90,15 +90,15 @@ window.certData = {
     },
     "tata": {
         title: "Cybersecurity Analyst Job Simulation",
-        issuer: "TATA Forage",
-        date: "July 2026",
+        issuer: "TATA Group & Forage",
+        date: "July 24, 2026 (Verification Code: 6a633b30d96effc9015aa209)",
         imgUrl: "certs/tata_cert.png",
         pdfUrl: "certs/tata_cert.pdf",
-        verifyUrl: "https://www.linkedin.com/in/mukesh-chouhan-a65b12255/",
+        verifyUrl: "https://www.theforage.com",
         iconClass: "fa-solid fa-user-gear",
         iconWrapClass: "analyst",
-        skills: ["Threat Intelligence", "Security Audit & Analysis", "Access Control Risk Management", "Incident Response", "Documentation & Reporting"],
-        summary: "Completed real-world cybersecurity analyst simulation evaluating corporate security postures, access control policies, and risk mitigation strategies."
+        skills: ["Identity & Access Management (IAM)", "IAM Strategy Assessment", "Custom IAM Solutions", "Platform Integration", "Threat Intelligence"],
+        summary: "Official Certificate of Completion awarded to Mukesh Chouhan by Tom Brunskill (Co-Founder of Forage) for completing practical cybersecurity tasks in IAM fundamentals, IAM strategy assessment, custom IAM solution design, and enterprise platform integration."
     }
 };
 
