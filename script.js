@@ -578,29 +578,6 @@ window.internData = {
         if (ib) ib.addEventListener('click', e => { if (e.target === ib) window.closeInternProofModal(); });
         document.addEventListener('keydown', e => { if (e.key === 'Escape') { window.closeCertModal(); window.closeInternProofModal(); } });
 
-        // Young Turks 2026 PDF Handler: open cleanly if placed, or prompt exact file path if missing
-        const ytBtn = document.getElementById('yt-pdf-btn');
-        if (ytBtn) {
-            ytBtn.addEventListener('click', async e => {
-                e.preventDefault();
-                const href = ytBtn.getAttribute('href');
-                if (window.location.protocol === 'file:') {
-                    window.open(href, '_blank', 'noopener,noreferrer');
-                    return;
-                }
-                try {
-                    const res = await fetch(href, { method: 'HEAD' });
-                    if (res.ok) {
-                        window.open(href, '_blank', 'noopener,noreferrer');
-                    } else {
-                        showToast('Please add PDF at: ' + href);
-                    }
-                } catch (_) {
-                    showToast('Please add PDF at: ' + href);
-                }
-            });
-        }
-
         // Skills Filter Tabs
         const tabs = document.querySelectorAll('.skill-tab');
         const cards = document.querySelectorAll('.skill-card');
