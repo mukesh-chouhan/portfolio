@@ -1,28 +1,8 @@
 /* ==========================================================================
-   Mukesh Chouhan Portfolio - Cinematic 3D Page Turn & Navigation Engine
+   Mukesh Chouhan — Master Scroll-Driven Experience Engine
+   Unified GSAP + ScrollTrigger + Lenis + Modals + Interactive Showcase
    ========================================================================== */
 
-// Global Mobile Menu Toggle Handler
-window.toggleMobileMenu = function() {
-    const navMenu = document.getElementById('nav-menu');
-    const mobileToggle = document.getElementById('mobile-toggle');
-    if (!navMenu) return;
-
-    navMenu.classList.toggle('active');
-
-    if (mobileToggle) {
-        const icon = mobileToggle.querySelector('i');
-        if (icon) {
-            if (navMenu.classList.contains('active')) {
-                icon.className = 'fa-solid fa-xmark';
-            } else {
-                icon.className = 'fa-solid fa-bars';
-            }
-        }
-    }
-};
-
-// 1. Certificate Data Dictionary for ALL 8 Verified Certifications
 window.certData = {
     "aws": {
         title: "AWS Cloud Practitioner Essentials",
@@ -31,10 +11,38 @@ window.certData = {
         imgUrl: "certs/aws_cert.png",
         pdfUrl: "certs/aws_cert.pdf",
         verifyUrl: "https://www.linkedin.com/in/mukesh-chouhan-a65b12255/",
-        iconClass: "fa-brands fa-aws",
-        iconWrapClass: "cloud",
         skills: ["AWS Cloud Architecture", "Security & Compliance", "Cloud Practitioner Essentials", "IAM Security", "S3 & EC2 Infrastructure"],
         summary: "Official AWS Completion Certificate awarded to Mukesh Chouhan by Michelle Vaz (Director, AWS Training & Certification). Validates core AWS cloud computing principles, security, pricing, and architecture."
+    },
+    "oracle": {
+        title: "Agentic AI Certified Foundations Associate",
+        issuer: "Oracle University",
+        date: "July 22, 2026 (Valid thru July 22, 2028)",
+        imgUrl: "certs/oracle_cert.jpg",
+        pdfUrl: "certs/oracle_cert.pdf",
+        verifyUrl: "https://www.linkedin.com/in/mukesh-chouhan-a65b12255/",
+        skills: ["Agentic AI Workflows", "Generative AI Foundations", "Large Language Models (LLMs)", "Oracle Cloud Infrastructure (OCI)", "Autonomous Agents"],
+        summary: "Official eCertificate awarded to Mukesh Chouhan by Oracle Corporation (Gary N. Miller, EVP CSS). Validates foundational understanding of Autonomous AI Agents, LLM orchestration, and Oracle Cloud Infrastructure."
+    },
+    "hackviser": {
+        title: "Certified Cybersecurity Foundations (CORE)",
+        issuer: "Hackviser",
+        date: "July 10, 2026 (Cert ID: HV-CORE-L0WZGEM2)",
+        imgUrl: "certs/hackviser_cert.jpg",
+        pdfUrl: "certs/hackviser_cert.pdf",
+        verifyUrl: "https://hackviser.com/verify?id=HV-CORE-L0WZGEM2",
+        skills: ["Penetration Testing", "Vulnerability Assessment", "Network Defense", "Linux Exploitation", "Ethical Hacking Methodologies"],
+        summary: "Official Certification awarded to Mukesh Chouhan by Sadican Ustun (CEO, Hackviser). Demonstrates practical competence in cybersecurity training modules, penetration testing, and security exercises."
+    },
+    "tata": {
+        title: "Cybersecurity Analyst Job Simulation",
+        issuer: "TATA Group & Forage",
+        date: "July 24, 2026 (Code: 6a633b30d96effc9015aa209)",
+        imgUrl: "certs/tata_cert.png",
+        pdfUrl: "certs/tata_cert.pdf",
+        verifyUrl: "https://www.theforage.com",
+        skills: ["Identity & Access Management (IAM)", "IAM Strategy Assessment", "Custom IAM Solutions", "Platform Integration", "Threat Intelligence"],
+        summary: "Official Certificate of Completion awarded to Mukesh Chouhan by Tom Brunskill (Co-Founder of Forage) for completing practical cybersecurity tasks in IAM fundamentals, IAM strategy assessment, custom IAM solution design, and enterprise platform integration."
     },
     "infosys-cyber": {
         title: "Cyber Security and Applied Ethical Hacking",
@@ -43,8 +51,6 @@ window.certData = {
         imgUrl: "certs/infosys_cyber_cert.png",
         pdfUrl: "certs/infosys_cyber_cert.pdf",
         verifyUrl: "https://verify.onwingspan.com",
-        iconClass: "fa-solid fa-user-ninja",
-        iconWrapClass: "hacking",
         skills: ["Cyber Security", "Applied Ethical Hacking", "System Security", "Network Defense", "Penetration Testing"],
         summary: "Official Course Completion Certificate awarded to Mukesh Chouhan by Infosys Springboard for successfully mastering Cyber Security and Applied Ethical Hacking concepts."
     },
@@ -55,8 +61,6 @@ window.certData = {
         imgUrl: "certs/infosys_ethical_cert.png",
         pdfUrl: "certs/infosys_ethical_cert.pdf",
         verifyUrl: "https://verify.onwingspan.com",
-        iconClass: "fa-solid fa-shield-cat",
-        iconWrapClass: "hacking",
         skills: ["Ethical Hacking Case Studies", "OWASP Top 10 Defenses", "Malware Threat Analysis", "Network Packet Sniffing", "System Exploitation"],
         summary: "Official Course Completion Certificate awarded to Mukesh Chouhan by Infosys Springboard for completing the hands-on Ethical Hacking curriculum with practical case studies."
     },
@@ -67,8 +71,6 @@ window.certData = {
         imgUrl: "certs/infosys_mastering_ethical_cert.png",
         pdfUrl: "certs/infosys_mastering_ethical_cert.pdf",
         verifyUrl: "https://verify.onwingspan.com",
-        iconClass: "fa-solid fa-laptop-code",
-        iconWrapClass: "hacking",
         skills: ["Advanced Penetration Testing", "Vulnerability Exploitation", "Network Security Audit", "Ethical Hacking Methodologies", "System Hardening"],
         summary: "Official Course Completion Certificate awarded to Mukesh Chouhan by Infosys Springboard for mastering advanced ethical hacking techniques, attack vectors, and vulnerability assessment."
     },
@@ -79,50 +81,11 @@ window.certData = {
         imgUrl: "certs/infosys_hacker_tactics_cert.png",
         pdfUrl: "certs/infosys_hacker_tactics_cert.pdf",
         verifyUrl: "https://verify.onwingspan.com",
-        iconClass: "fa-solid fa-user-secret",
-        iconWrapClass: "hacking",
         skills: ["Hacker Tactics Awareness", "Threat Vector Defense", "Social Engineering Defense", "Phishing Prevention", "Security Awareness"],
         summary: "Official Course Completion Certificate awarded to Mukesh Chouhan by Infosys Springboard for successfully completing Cyber Security and Hacker Tactics Awareness Training."
-    },
-    "oracle": {
-        title: "Agentic AI Certified Foundations Associate",
-        issuer: "Oracle University",
-        date: "July 22, 2026 (Valid thru July 22, 2028)",
-        imgUrl: "certs/oracle_cert.png",
-        pdfUrl: "certs/oracle_cert.pdf",
-        verifyUrl: "https://www.linkedin.com/in/mukesh-chouhan-a65b12255/",
-        iconClass: "fa-solid fa-robot",
-        iconWrapClass: "ai",
-        skills: ["Agentic AI Workflows", "Generative AI Foundations", "Large Language Models (LLMs)", "Oracle Cloud Infrastructure (OCI)", "Autonomous Agents"],
-        summary: "Official eCertificate awarded to Mukesh Chouhan by Oracle Corporation (Gary N. Miller, EVP CSS). Validates foundational understanding of Autonomous AI Agents, LLM orchestration, and Oracle Cloud Infrastructure."
-    },
-    "hackviser": {
-        title: "Certified Cybersecurity Foundations (CORE)",
-        issuer: "Hackviser",
-        date: "July 10, 2026 (Cert ID: HV-CORE-L0WZGEM2)",
-        imgUrl: "certs/hackviser_cert.png",
-        pdfUrl: "certs/hackviser_cert.pdf",
-        verifyUrl: "https://hackviser.com/verify?id=HV-CORE-L0WZGEM2",
-        iconClass: "fa-solid fa-shield-virus",
-        iconWrapClass: "security",
-        skills: ["Penetration Testing", "Vulnerability Assessment", "Network Defense", "Linux Exploitation", "Ethical Hacking Methodologies"],
-        summary: "Official Certification awarded to Mukesh Chouhan by Sadican Ustun (CEO, Hackviser). Demonstrates practical competence in cybersecurity training modules, penetration testing, and security exercises."
-    },
-    "tata": {
-        title: "Cybersecurity Analyst Job Simulation",
-        issuer: "TATA Group & Forage",
-        date: "July 24, 2026 (Verification Code: 6a633b30d96effc9015aa209)",
-        imgUrl: "certs/tata_cert.png",
-        pdfUrl: "certs/tata_cert.pdf",
-        verifyUrl: "https://www.theforage.com",
-        iconClass: "fa-solid fa-user-gear",
-        iconWrapClass: "analyst",
-        skills: ["Identity & Access Management (IAM)", "IAM Strategy Assessment", "Custom IAM Solutions", "Platform Integration", "Threat Intelligence"],
-        summary: "Official Certificate of Completion awarded to Mukesh Chouhan by Tom Brunskill (Co-Founder of Forage) for completing practical cybersecurity tasks in IAM fundamentals, IAM strategy assessment, custom IAM solution design, and enterprise platform integration."
     }
 };
 
-// 2. Internship Data Dictionary for ALL 3 Experience Timeline Cards
 window.internData = {
     "yuvaintern": {
         title: "Certificate of Completion — Cyber Security Analyst",
@@ -136,7 +99,7 @@ window.internData = {
     "cloudtech": {
         title: "Certificate of Internship — Software Trainee & Data Analytics",
         company: "Cloud Technologies, Hyderabad",
-        imgUrl: "certs/cloud_tech_intern_cert.png",
+        imgUrl: "certs/cloud_tech_intern_cert.jpg",
         pdfUrl: "certs/cloud_tech_intern_cert.pdf",
         meta: "Tenure: 05/05/2025 to 24/05/2025 | Intern ID: CTIN-052425-56",
         quote: "Found extremely inquisitive and hardworking. Association with us was very truthful and we wish all the best for future endeavours.",
@@ -145,656 +108,542 @@ window.internData = {
     "octacomm": {
         title: "Letter of Fieldwork Acknowledgement — AI & Data Analytics",
         company: "Octacomm Technologies Pvt Ltd",
-        imgUrl: "certs/octacomm_cert.png",
+        imgUrl: "certs/octacomm_cert.jpg",
         pdfUrl: "certs/octacomm_cert.pdf",
-        meta: "Roll No: 23951A6274 | Director: Siddhartha Malempati",
+        meta: "Ignite Internship Bootcamp | May 15 – 25, 2024 | Director: Siddhartha Malempati",
         quote: "Completed fieldwork in AI WITH DATA ANALYTICS for the project titled Diabetes Prediction System. Demonstrated commendable performance and practical application.",
         verifyUrl: "https://octacomm.io"
     }
 };
 
-// Global Modal Trigger Functions
-window.openCertModal = function(certId) {
-    const data = window.certData[certId];
-    if (!data) return;
+(function () {
+    const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const COARSE = window.matchMedia('(pointer: coarse)').matches;
+    let lenisInstance = null;
+    let lastFocusedEl = null;
+    let toastTimer = null;
 
-    const titleEl = document.getElementById('cert-modal-title');
-    const issuerEl = document.getElementById('cert-modal-issuer');
-    const dateEl = document.getElementById('cert-modal-date');
-    const summaryEl = document.getElementById('cert-modal-summary');
-
-    const imgEl = document.getElementById('cert-modal-img');
-    const pdfBtn = document.getElementById('cert-modal-pdf-btn');
-    const verifyBtn = document.getElementById('cert-modal-verify-btn');
-
-    if (titleEl) titleEl.textContent = data.title;
-    if (issuerEl) issuerEl.textContent = data.issuer;
-    if (dateEl) dateEl.textContent = data.date;
-    if (summaryEl) summaryEl.textContent = data.summary;
-
-    if (imgEl && data.imgUrl) {
-        imgEl.src = data.imgUrl;
-        imgEl.alt = data.title;
+    function lockPageScroll(lock) {
+        if (lenisInstance) {
+            if (lock) lenisInstance.stop();
+            else lenisInstance.start();
+        }
+        document.body.style.overflow = lock ? 'hidden' : '';
     }
 
-    if (pdfBtn && data.pdfUrl) {
-        pdfBtn.href = data.pdfUrl;
+    function showToast(message) {
+        const toast = document.getElementById('toast');
+        const msgEl = document.getElementById('toast-message');
+        if (!toast || !msgEl) return;
+        msgEl.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
     }
 
-    if (verifyBtn && data.verifyUrl) {
-        verifyBtn.href = data.verifyUrl;
+    function loadModalImage(mediaEl, imgEl, src, alt) {
+        if (!mediaEl || !imgEl) return;
+        mediaEl.classList.remove('loaded');
+        imgEl.onload = () => mediaEl.classList.add('loaded');
+        imgEl.onerror = () => mediaEl.classList.add('loaded');
+        imgEl.alt = alt;
+        imgEl.src = src;
+        if (imgEl.complete && imgEl.naturalWidth > 0) mediaEl.classList.add('loaded');
     }
 
-    const iconContainer = document.getElementById('cert-modal-icon');
-    if (iconContainer) {
-        iconContainer.className = `cert-modal-icon-wrap ${data.iconWrapClass}`;
-        iconContainer.innerHTML = `<i class="${data.iconClass}"></i>`;
-    }
-
-    const skillsContainer = document.getElementById('cert-modal-skills');
-    if (skillsContainer) {
-        skillsContainer.innerHTML = data.skills.map(s => `<span class="cert-skill-tag">${s}</span>`).join('');
-    }
-
-    const modalBackdrop = document.getElementById('cert-modal-backdrop');
-    if (modalBackdrop) modalBackdrop.classList.add('active');
-};
-
-window.closeCertModal = function() {
-    const certModalBackdrop = document.getElementById('cert-modal-backdrop');
-    if (certModalBackdrop) certModalBackdrop.classList.remove('active');
-};
-
-window.openInternModal = function(internKey) {
-    const data = window.internData[internKey || 'cloudtech'];
-    if (!data) return;
-
-    const titleEl = document.getElementById('intern-modal-title');
-    const companyEl = document.getElementById('intern-modal-company');
-    const imgEl = document.getElementById('intern-modal-img');
-    const metaEl = document.getElementById('intern-modal-meta');
-    const quoteEl = document.getElementById('intern-modal-quote');
-    const pdfBtn = document.getElementById('intern-modal-pdf-btn');
-    const verifyBtn = document.getElementById('intern-modal-verify-btn');
-
-    if (titleEl) titleEl.textContent = data.title;
-    if (companyEl) companyEl.textContent = data.company;
-    if (metaEl) metaEl.textContent = data.meta;
-    if (quoteEl) quoteEl.textContent = `"${data.quote}"`;
-
-    if (imgEl && data.imgUrl) {
-        imgEl.src = data.imgUrl;
-        imgEl.alt = data.title;
-    }
-
-    if (pdfBtn && data.pdfUrl) {
-        pdfBtn.href = data.pdfUrl;
-    }
-
-    if (verifyBtn && data.verifyUrl) {
-        verifyBtn.href = data.verifyUrl;
-    }
-
-    const internModalBackdrop = document.getElementById('intern-modal-backdrop');
-    if (internModalBackdrop) internModalBackdrop.classList.add('active');
-};
-
-window.openInternProofModal = function() {
-    window.openInternModal('cloudtech');
-};
-
-window.closeInternProofModal = function() {
-    const internModalBackdrop = document.getElementById('intern-modal-backdrop');
-    if (internModalBackdrop) internModalBackdrop.classList.remove('active');
-};
-
-window.showContactAlert = function() {
-    const backdrop = document.getElementById('modal-backdrop');
-    if (backdrop) backdrop.classList.add('active');
-};
-
-window.closeContactAlert = function() {
-    const backdrop = document.getElementById('modal-backdrop');
-    if (backdrop) backdrop.classList.remove('active');
-    const form = document.getElementById('contact-form');
-    if (form) form.reset();
-};
-
-document.addEventListener('DOMContentLoaded', () => {
-    // 1. Preloader Progressive Sequence
-    const preloader = document.getElementById('preloader');
-    const preloaderBar = document.getElementById('preloader-bar');
-
-    if (preloader && preloaderBar) {
-        let progress = 0;
-        const interval = setInterval(() => {
-            progress += Math.floor(Math.random() * 25) + 15;
-            if (progress >= 100) {
-                progress = 100;
-                preloaderBar.style.width = '100%';
-                clearInterval(interval);
-                setTimeout(() => {
-                    preloader.classList.add('loaded');
-                }, 300);
-            } else {
-                preloaderBar.style.width = `${progress}%`;
+    /* ---------- Hero Character-by-Character Text Split ---------- */
+    function splitHeadlineChars(el) {
+        if (!el || REDUCE) return [];
+        const chars = [];
+        const walk = node => {
+            if (node.nodeType === Node.TEXT_NODE) {
+                const raw = node.textContent;
+                const frag = document.createDocumentFragment();
+                raw.split(/(\s+)/).forEach(part => {
+                    if (!part) return;
+                    if (/^\s+$/.test(part)) {
+                        frag.appendChild(document.createTextNode(' '));
+                        return;
+                    }
+                    const wordSpan = document.createElement('span');
+                    wordSpan.style.display = 'inline-block';
+                    wordSpan.style.whiteSpace = 'nowrap';
+                    for (const ch of part) {
+                        const cSpan = document.createElement('span');
+                        cSpan.className = 'char';
+                        cSpan.textContent = ch;
+                        wordSpan.appendChild(cSpan);
+                        chars.push(cSpan);
+                    }
+                    frag.appendChild(wordSpan);
+                });
+                node.parentNode.replaceChild(frag, node);
+            } else if (node.nodeType === Node.ELEMENT_NODE) {
+                [...node.childNodes].forEach(walk);
             }
-        }, 50);
+        };
+        [...el.childNodes].forEach(walk);
+        return chars;
     }
 
-    // 2. Initialize Lenis Smooth Scroll Engine
-    const lenis = new Lenis({
-        duration: 1.3,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        direction: 'vertical',
-        gestureDirection: 'vertical',
-        smooth: true,
-        smoothTouch: false,
-        touchMultiplier: 2,
-    });
+    /* ---------- Preloader + Hero Entrance ---------- */
+    function initPreloaderAndHeroMotion() {
+        const pre = document.getElementById('pre');
+        const fill = document.getElementById('pre-fill');
+        const pct = document.getElementById('pre-pct');
+        const headline = document.getElementById('hero-headline');
+        const portraitStage = document.getElementById('hero-portrait-stage');
+        const portraitChassis = document.getElementById('hero-portrait-chassis');
 
-    function raf(time) {
-        lenis.raf(time);
-        requestAnimationFrame(raf);
+        const chars = splitHeadlineChars(headline);
+        if (chars.length && window.gsap && !REDUCE) {
+            window.gsap.set(chars, { opacity: 0, y: 22, rotateX: -35 });
+        }
+        if (portraitStage && window.gsap && !REDUCE) {
+            window.gsap.set(portraitStage, { clipPath: 'inset(100% 0% 0% 0% round 14px)', scale: 1.07 });
+        }
+
+        let prog = 0;
+        let released = false;
+        const setProg = v => {
+            prog = Math.max(prog, v);
+            if (fill) fill.style.width = prog + '%';
+            if (pct) pct.textContent = String(Math.round(prog)).padStart(3, '0');
+        };
+
+        const runEntrance = () => {
+            if (released) return;
+            released = true;
+            setProg(100);
+            if (pre) pre.classList.add('done');
+            document.body.classList.remove('is-locked');
+
+            if (!window.gsap || REDUCE) return;
+            const gsap = window.gsap;
+
+            if (chars.length) {
+                gsap.to(chars, { opacity: 1, y: 0, rotateX: 0, duration: 0.65, stagger: 0.016, ease: 'power3.out', delay: 0.12 });
+            }
+            gsap.fromTo(['#hero-pill', '#hero-roles', '#hero-lead', '#hero-actions'],
+                { opacity: 0, y: 18 },
+                { opacity: 1, y: 0, duration: 0.85, stagger: 0.09, ease: 'power3.out', delay: 0.25 }
+            );
+            if (portraitStage) {
+                gsap.to(portraitStage, { clipPath: 'inset(0% 0% 0% 0% round 14px)', scale: 1, duration: 1.15, ease: 'power3.out', delay: 0.18 });
+            }
+        };
+
+        setProg(35);
+        window.addEventListener('hero3d:ready', () => {
+            setProg(88);
+            setTimeout(runEntrance, REDUCE ? 0 : 200);
+        }, { once: true });
+
+        if (window.__hero3d) {
+            setProg(92);
+            setTimeout(runEntrance, REDUCE ? 0 : 180);
+        } else {
+            setTimeout(runEntrance, 1500);
+        }
+
+        // Interactive mouse 3D tilt on Hero portrait
+        if (portraitChassis && !COARSE && !REDUCE) {
+            let rx = 0, ry = 0, trx = 0, try2 = 0;
+            window.addEventListener('pointermove', e => {
+                const nx = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
+                const ny = (e.clientY / Math.max(1, window.innerHeight)) * 2 - 1;
+                try2 = nx * 7.5;
+                trx = -ny * 5.5;
+            }, { passive: true });
+
+            const tickTilt = () => {
+                if (!document.hidden) {
+                    rx += (trx - rx) * 0.08;
+                    ry += (try2 - ry) * 0.08;
+                    portraitChassis.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+                }
+                requestAnimationFrame(tickTilt);
+            };
+            requestAnimationFrame(tickTilt);
+        }
     }
-    requestAnimationFrame(raf);
 
-    // Register GSAP ScrollTrigger
-    gsap.registerPlugin(ScrollTrigger);
+    /* ---------- Unified Lenis + GSAP ScrollTrigger Choreography ---------- */
+    function initScrollArchitecture() {
+        const hasGSAP = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
+        if (hasGSAP) window.gsap.registerPlugin(window.ScrollTrigger);
 
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add((time) => {
-        lenis.raf(time * 1000);
-    });
-    gsap.ticker.lagSmoothing(0);
+        if (typeof window.Lenis !== 'undefined' && !REDUCE) {
+            lenisInstance = new window.Lenis({
+                duration: 1.15,
+                easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                smoothWheel: true,
+                touchMultiplier: 1.4
+            });
+            window.__lenis = lenisInstance;
 
-    // 3. Section Reveal Animations
-    document.querySelectorAll('.section').forEach(sec => {
-        gsap.fromTo(sec, 
-            { opacity: 0, y: 80, scale: 0.96, filter: 'blur(8px)' },
-            {
-                opacity: 1,
+            if (hasGSAP) {
+                lenisInstance.on('scroll', window.ScrollTrigger.update);
+                window.gsap.ticker.add(time => lenisInstance.raf(time * 1000));
+                window.gsap.ticker.lagSmoothing(0);
+            } else {
+                const rafLoop = t => { lenisInstance.raf(t); requestAnimationFrame(rafLoop); };
+                requestAnimationFrame(rafLoop);
+            }
+        }
+
+        if (!hasGSAP || REDUCE) {
+            document.querySelectorAll('.timeline-rail-progress').forEach(el => { el.style.transform = 'scaleY(1)'; });
+            return;
+        }
+
+        const gsap = window.gsap;
+        const ScrollTrigger = window.ScrollTrigger;
+
+        // Global top progress bar
+        const railFill = document.getElementById('scroll-rail-fill');
+        if (railFill) {
+            gsap.to(railFill, {
+                scaleX: 1,
+                ease: 'none',
+                scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom bottom', scrub: true }
+            });
+        }
+
+        // Hero -> About parallax
+        const heroWrap = document.getElementById('hero-portrait-wrap');
+        if (heroWrap) {
+            gsap.to(heroWrap, {
+                y: -60,
+                ease: 'none',
+                scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 0.6 }
+            });
+        }
+
+        // About portrait clip-path & depth parallax
+        const aboutFrame = document.getElementById('about-portrait-frame');
+        if (aboutFrame) {
+            gsap.fromTo(aboutFrame,
+                { clipPath: 'inset(14% 0% 18% 0% round 14px)', y: 26 },
+                {
+                    clipPath: 'inset(0% 0% 0% 0% round 14px)',
+                    y: -12,
+                    ease: 'none',
+                    scrollTrigger: { trigger: '#about', start: 'top 84%', end: 'center center', scrub: 0.65 }
+                }
+            );
+        }
+
+        // Giant Kinetic Titles (slide / tighten / zoom)
+        document.querySelectorAll('[data-kinetic]').forEach(title => {
+            const mode = title.dataset.kinetic;
+            if (mode === 'slide') {
+                gsap.fromTo(title,
+                    { x: 48, opacity: 0.35 },
+                    {
+                        x: 0, opacity: 1, ease: 'none',
+                        scrollTrigger: { trigger: title, start: 'top 92%', end: 'top 42%', scrub: 0.55 }
+                    }
+                );
+            } else if (mode === 'tighten') {
+                gsap.fromTo(title,
+                    { letterSpacing: '0.12em', opacity: 0.35 },
+                    {
+                        letterSpacing: '-0.03em', opacity: 1, ease: 'none',
+                        scrollTrigger: { trigger: title, start: 'top 92%', end: 'top 42%', scrub: 0.55 }
+                    }
+                );
+            } else if (mode === 'zoom') {
+                gsap.fromTo(title,
+                    { scale: 0.86, opacity: 0.35, transformOrigin: 'left center' },
+                    {
+                        scale: 1, opacity: 1, ease: 'none',
+                        scrollTrigger: { trigger: title, start: 'top 92%', end: 'top 42%', scrub: 0.55 }
+                    }
+                );
+            }
+        });
+
+        // Scrubbed Timeline Progress Spines (Education & Experience)
+        document.querySelectorAll('[data-timeline]').forEach(stage => {
+            const bar = stage.querySelector('.timeline-rail-progress');
+            if (!bar) return;
+            gsap.to(bar, {
+                scaleY: 1,
+                ease: 'none',
+                scrollTrigger: { trigger: stage, start: 'top 76%', end: 'bottom 58%', scrub: 0.5 }
+            });
+        });
+
+        // Content block scroll reveals
+        document.querySelectorAll('[data-reveal]').forEach((el, idx) => {
+            const dir = el.dataset.reveal;
+            const fromVars = dir === 'left'
+                ? { x: -24, opacity: 0 }
+                : { y: 24, opacity: 0 };
+            gsap.fromTo(el, fromVars, {
+                x: 0,
                 y: 0,
-                scale: 1,
-                filter: 'blur(0px)',
-                duration: 0.9,
-                ease: 'power3.out',
-                scrollTrigger: {
-                    trigger: sec,
-                    start: 'top 85%',
-                    once: true
-                }
-            }
-        );
-    });
-
-    // 4. Skill Bars Animated Fill on Scroll
-    document.querySelectorAll('.skill-card').forEach(card => {
-        const progressBar = card.querySelector('.skill-progress');
-        const targetWidth = progressBar ? progressBar.getAttribute('data-target-width') : '0%';
-
-        if (progressBar && targetWidth) {
-            ScrollTrigger.create({
-                trigger: card,
-                start: 'top 88%',
-                onEnter: () => {
-                    gsap.to(progressBar, {
-                        width: targetWidth,
-                        duration: 1.2,
-                        ease: 'power2.out'
-                    });
-                }
-            });
-        }
-    });
-
-    // 5. Shared Layout Underline Pill Engine
-    const navPill = document.getElementById('nav-active-pill');
-    const navLinks = document.querySelectorAll('.nav-link');
-
-    function updateNavUnderline(activeLink) {
-        if (!navPill || !activeLink) return;
-        const navMenu = document.getElementById('nav-menu');
-        if (!navMenu) return;
-
-        const linkRect = activeLink.getBoundingClientRect();
-        const menuRect = navMenu.getBoundingClientRect();
-
-        const leftOffset = linkRect.left - menuRect.left;
-        const width = linkRect.width;
-
-        gsap.killTweensOf(navPill);
-        gsap.to(navPill, {
-            left: leftOffset,
-            width: width,
-            scaleX: 1.15,
-            duration: 0.25,
-            ease: 'power2.out',
-            onComplete: () => {
-                gsap.to(navPill, {
-                    scaleX: 1,
-                    duration: 0.35,
-                    ease: 'back.out(2)'
-                });
-            }
-        });
-    }
-
-    const initialActive = document.querySelector('.nav-link.active') || navLinks[0];
-    if (initialActive) {
-        setTimeout(() => updateNavUnderline(initialActive), 100);
-    }
-
-    window.addEventListener('resize', () => {
-        const currentActive = document.querySelector('.nav-link.active');
-        if (currentActive) updateNavUnderline(currentActive);
-    });
-
-    // 6. Cinematic 3D Page Turn / Card Flip Navigation Engine
-    let isNavigating = false;
-
-    navLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-            const targetId = this.getAttribute('href');
-            if (!targetId || targetId === '#') return;
-
-            const targetSection = document.querySelector(targetId);
-            if (!targetSection) return;
-
-            navLinks.forEach(l => l.classList.remove('active'));
-            this.classList.add('active');
-            updateNavUnderline(this);
-
-            const currentSection = document.querySelector('.section.active-section') || document.querySelector('#hero');
-
-            if (isNavigating) return;
-            isNavigating = true;
-
-            const navMenu = document.getElementById('nav-menu');
-            if (navMenu && navMenu.classList.contains('active')) {
-                navMenu.classList.remove('active');
-                const mobileToggle = document.getElementById('mobile-toggle');
-                if (mobileToggle) {
-                    const icon = mobileToggle.querySelector('i');
-                    if (icon) icon.className = 'fa-solid fa-bars';
-                }
-            }
-
-            const isScrollingDown = targetSection.getBoundingClientRect().top > 0;
-            const rotateOutY = isScrollingDown ? 10 : -10;
-            const rotateInY = isScrollingDown ? -10 : 10;
-
-            const flipTimeline = gsap.timeline({
-                onComplete: () => {
-                    gsap.set([currentSection, targetSection], { clearProps: 'transform,opacity,filter' });
-                    document.querySelectorAll('.section').forEach(s => s.classList.remove('active-section'));
-                    targetSection.classList.add('active-section');
-                    isNavigating = false;
-                }
-            });
-
-            if (currentSection && currentSection !== targetSection) {
-                flipTimeline.to(currentSection, {
-                    rotateY: rotateOutY,
-                    scale: 0.96,
-                    translateZ: -100,
-                    opacity: 0.2,
-                    filter: 'blur(8px)',
-                    duration: 0.45,
-                    ease: 'power2.inOut'
-                }, 0);
-            }
-
-            lenis.scrollTo(targetSection, {
-                offset: -70,
-                duration: 1.2,
-                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
-            });
-
-            flipTimeline.fromTo(targetSection, {
-                rotateY: rotateInY,
-                scale: 0.96,
-                translateZ: -100,
-                opacity: 0.3,
-                filter: 'blur(10px)'
-            }, {
-                rotateY: 0,
-                scale: 1,
-                translateZ: 0,
                 opacity: 1,
-                filter: 'blur(0px)',
-                duration: 0.65,
-                ease: 'power3.out'
-            }, 0.2);
-        });
-    });
-
-    // 7. ScrollObserver for Underline Sync on Manual Scrolling
-    const allSections = document.querySelectorAll('.section');
-    window.addEventListener('scroll', () => {
-        if (isNavigating) return;
-        let currentSectionId = '';
-
-        allSections.forEach(section => {
-            const rect = section.getBoundingClientRect();
-            if (rect.top <= 200 && rect.bottom >= 200) {
-                currentSectionId = section.getAttribute('id');
-            }
-        });
-
-        if (currentSectionId) {
-            navLinks.forEach(link => {
-                if (link.getAttribute('href') === `#${currentSectionId}`) {
-                    if (!link.classList.contains('active')) {
-                        navLinks.forEach(l => l.classList.remove('active'));
-                        link.classList.add('active');
-                        updateNavUnderline(link);
-                    }
-                }
+                duration: 0.72,
+                delay: (idx % 4) * 0.05,
+                ease: 'power3.out',
+                scrollTrigger: { trigger: el, start: 'top 88%', once: true }
             });
-        }
-    });
-
-    // 8. Hero 3D Floating Avatar & Pills Parallax
-    gsap.to('#avatar-card', {
-        scrollTrigger: {
-            trigger: '#hero',
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 1
-        },
-        y: 80,
-        rotationZ: -3,
-        ease: 'none'
-    });
-
-    // 9. Custom Interactive Dual-Ring Cursor
-    const cursorDot = document.getElementById('cursor-dot');
-    const cursorOutline = document.getElementById('cursor-outline');
-
-    let mouseX = 0, mouseY = 0;
-    let outlineX = 0, outlineY = 0;
-
-    window.addEventListener('mousemove', (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-
-        if (cursorDot) {
-            cursorDot.style.left = `${mouseX}px`;
-            cursorDot.style.top = `${mouseY}px`;
-        }
-    });
-
-    function animateCursor() {
-        if (cursorOutline) {
-            outlineX += (mouseX - outlineX) * 0.15;
-            outlineY += (mouseY - outlineY) * 0.15;
-
-            cursorOutline.style.left = `${outlineX}px`;
-            cursorOutline.style.top = `${outlineY}px`;
-        }
-        requestAnimationFrame(animateCursor);
-    }
-    animateCursor();
-
-    const hoverables = document.querySelectorAll('a, button, .skill-card, .project-card, .cert-card, .stat-card');
-    hoverables.forEach(elem => {
-        elem.addEventListener('mouseenter', () => {
-            if (cursorOutline) {
-                cursorOutline.style.transform = 'translate(-50%, -50%) scale(1.6)';
-                cursorOutline.style.borderColor = 'var(--primary-cyan)';
-            }
-            if (cursorDot) cursorDot.style.transform = 'translate(-50%, -50%) scale(0.5)';
-        });
-        elem.addEventListener('mouseleave', () => {
-            if (cursorOutline) {
-                cursorOutline.style.transform = 'translate(-50%, -50%) scale(1)';
-                cursorOutline.style.borderColor = 'rgba(0, 240, 255, 0.5)';
-            }
-            if (cursorDot) cursorDot.style.transform = 'translate(-50%, -50%) scale(1)';
-        });
-    });
-
-    // 10. Canvas Interactive Background Particles
-    const canvas = document.getElementById('bg-canvas');
-    if (canvas) {
-        const ctx = canvas.getContext('2d');
-        let width = canvas.width = window.innerWidth;
-        let height = canvas.height = window.innerHeight;
-
-        window.addEventListener('resize', () => {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
-            initParticles();
         });
 
-        let particles = [];
-        const particleCount = Math.floor(width < 768 ? 40 : 85);
+        // Telemetry Count-Up Numbers
+        document.querySelectorAll('.stat-val[data-count]').forEach(el => {
+            const target = parseInt(el.dataset.count, 10);
+            if (!target) return;
+            const state = { n: 0 };
+            gsap.to(state, {
+                n: target, duration: 0.75, ease: 'power2.out',
+                scrollTrigger: { trigger: el, start: 'top 92%', once: true },
+                onUpdate: () => { el.textContent = String(Math.round(state.n)); },
+                onComplete: () => { el.textContent = String(target); }
+            });
+        });
 
-        class Particle {
-            constructor() {
-                this.x = Math.random() * width;
-                this.y = Math.random() * height;
-                this.vx = (Math.random() - 0.5) * 0.4;
-                this.vy = (Math.random() - 0.5) * 0.4;
-                this.radius = Math.random() * 2 + 1;
-                this.color = Math.random() > 0.5 ? 'rgba(0, 240, 255, ' : 'rgba(112, 0, 255, ';
-                this.alpha = Math.random() * 0.5 + 0.2;
-            }
-
-            update() {
-                this.x += this.vx;
-                this.y += this.vy;
-
-                if (this.x < 0 || this.x > width) this.vx *= -1;
-                if (this.y < 0 || this.y > height) this.vy *= -1;
-            }
-
-            draw() {
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-                ctx.fillStyle = this.color + this.alpha + ')';
-                ctx.fill();
-            }
-        }
-
-        function initParticles() {
-            particles = [];
-            for (let i = 0; i < particleCount; i++) {
-                particles.push(new Particle());
-            }
-        }
-        initParticles();
-
-        function renderParticles() {
-            ctx.clearRect(0, 0, width, height);
-
-            for (let i = 0; i < particles.length; i++) {
-                particles[i].update();
-                particles[i].draw();
-
-                for (let j = i + 1; j < particles.length; j++) {
-                    const dx = particles[i].x - particles[j].x;
-                    const dy = particles[i].y - particles[j].y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-
-                    if (dist < 120) {
-                        ctx.beginPath();
-                        ctx.moveTo(particles[i].x, particles[i].y);
-                        ctx.lineTo(particles[j].x, particles[j].y);
-                        ctx.strokeStyle = `rgba(0, 240, 255, ${0.15 * (1 - dist / 120)})`;
-                        ctx.lineWidth = 0.6;
-                        ctx.stroke();
-                    }
-                }
-            }
-            requestAnimationFrame(renderParticles);
-        }
-        renderParticles();
-    }
-
-    // 11. Dynamic Role Typing Effect
-    const typingElement = document.getElementById('typing-text');
-    if (typingElement) {
-        const roles = [
-            "Cyber Security Analyst",
-            "Software Developer",
-            "AI / ML Enthusiast",
-            "Full-Stack Java & React Developer"
-        ];
-        let roleIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
-
-        function typeEffect() {
-            const currentRole = roles[roleIndex];
-
-            if (isDeleting) {
-                typingElement.textContent = currentRole.substring(0, charIndex - 1);
-                charIndex--;
-            } else {
-                typingElement.textContent = currentRole.substring(0, charIndex + 1);
-                charIndex++;
-            }
-
-            let typeSpeed = isDeleting ? 40 : 80;
-
-            if (!isDeleting && charIndex === currentRole.length) {
-                typeSpeed = 2200;
-                isDeleting = true;
-            } else if (isDeleting && charIndex === 0) {
-                isDeleting = false;
-                roleIndex = (roleIndex + 1) % roles.length;
-                typeSpeed = 400;
-            }
-
-            setTimeout(typeEffect, typeSpeed);
-        }
-        typeEffect();
-    }
-
-    // 12. Scroll Progress Bar & Navbar Class
-    const scrollProgress = document.getElementById('scroll-progress');
-    const navbar = document.getElementById('navbar');
-
-    window.addEventListener('scroll', () => {
-        const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const progress = (window.scrollY / totalHeight) * 100;
-        if (scrollProgress) scrollProgress.style.width = `${progress}%`;
-
-        if (navbar) {
-            if (window.scrollY > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-        }
-    });
-
-    // 13. Stat Counters
-    const statNumbers = document.querySelectorAll('.stat-number');
-    statNumbers.forEach((numberEl) => {
-        const target = parseInt(numberEl.getAttribute('data-target'), 10);
-        numberEl.textContent = target;
-
-        ScrollTrigger.create({
-            trigger: numberEl,
-            start: 'top 88%',
-            onEnter: () => {
-                let obj = { val: 0 };
-                gsap.to(obj, {
-                    val: target,
-                    duration: 1.5,
-                    ease: 'power2.out',
-                    onUpdate: () => {
-                        numberEl.textContent = Math.floor(obj.val);
-                    },
-                    onComplete: () => {
-                        numberEl.textContent = target;
+        // Projects Pinned Horizontal Case Study Track (Desktop >= 961px only)
+        const track = document.getElementById('projects-track');
+        const pinSection = document.getElementById('projects');
+        const counterEl = document.getElementById('projects-counter');
+        if (track && pinSection) {
+            const mm = gsap.matchMedia();
+            mm.add('(min-width: 961px)', () => {
+                const tween = gsap.to(track, {
+                    x: () => -(track.scrollWidth - Math.min(window.innerWidth - 96, 1280)),
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: pinSection,
+                        pin: true,
+                        scrub: 1,
+                        anticipatePin: 1,
+                        invalidateOnRefresh: true,
+                        start: 'top top+=40',
+                        end: () => '+=' + Math.max(800, track.scrollWidth - window.innerWidth * 0.5),
+                        onUpdate: self => {
+                            if (!counterEl) return;
+                            const idx = Math.min(7, Math.max(1, Math.round(self.progress * 6) + 1));
+                            counterEl.textContent = `CASE 0${idx} / 07`;
+                        }
                     }
                 });
+                return () => { tween.kill(); };
+            });
+        }
+    }
+
+    /* ---------- Navigation, Active Section Highlighting & Custom Cursor ---------- */
+    function initNavAndCursor() {
+        const nav = document.getElementById('nav');
+        const burger = document.getElementById('nav-burger');
+        const links = document.querySelectorAll('.nav-link');
+        const sections = ['hero', 'about', 'education', 'skills', 'experience', 'projects', 'certifications', 'achievements', 'contact']
+            .map(id => document.getElementById(id))
+            .filter(Boolean);
+
+        const setMenu = open => {
+            if (!nav) return;
+            nav.classList.toggle('menu-open', open);
+            if (burger) {
+                burger.classList.toggle('active', open);
+                burger.setAttribute('aria-expanded', String(open));
             }
+            document.documentElement.classList.toggle('nav-open', open);
+        };
+
+        if (burger) burger.addEventListener('click', () => setMenu(!nav.classList.contains('menu-open')));
+        links.forEach(l => l.addEventListener('click', () => setMenu(false)));
+        window.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+        window.addEventListener('resize', () => { if (window.innerWidth > 960) setMenu(false); }, { passive: true });
+
+        window.addEventListener('scroll', () => {
+            const y = window.scrollY;
+            if (nav) nav.classList.toggle('stuck', y > 32);
+
+            let activeId = '';
+            sections.forEach(sec => {
+                if (sec.offsetTop - 160 <= y) activeId = sec.id;
+            });
+            links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + activeId));
+        }, { passive: true });
+
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                const href = a.getAttribute('href');
+                if (!href || href === '#') return;
+                const target = document.querySelector(href);
+                if (!target) return;
+                e.preventDefault();
+                setMenu(false);
+                const top = href === '#top' || href === '#hero'
+                    ? 0
+                    : Math.max(0, target.getBoundingClientRect().top + window.scrollY - 70);
+                if (lenisInstance && !REDUCE) lenisInstance.scrollTo(href === '#top' || href === '#hero' ? 0 : target, { offset: -70, duration: 1.15 });
+                else window.scrollTo({ top, behavior: REDUCE ? 'auto' : 'smooth' });
+            });
         });
-    });
 
-    // 14. Hero Timeline Entrance
-    gsap.timeline()
-        .from('.hero-badge', { opacity: 0, y: -20, duration: 0.8, ease: 'power3.out' })
-        .from('.hero-title', { opacity: 0, y: 30, duration: 0.8, ease: 'power3.out' }, '-=0.5')
-        .from('.hero-description', { opacity: 0, y: 30, duration: 0.8, ease: 'power3.out' }, '-=0.5')
-        .from('.hero-cta .btn', { opacity: 0, y: 20, duration: 0.6, stagger: 0.15, ease: 'back.out(1.7)' }, '-=0.4')
-        .from('.hero-socials', { opacity: 0, duration: 0.6 }, '-=0.3')
-        .from('.avatar-card', { opacity: 0, scale: 0.8, duration: 1, ease: 'power3.out' }, '-=0.8')
-        .from('.floating-pill', { opacity: 0, scale: 0, duration: 0.6, stagger: 0.15, ease: 'back.out(1.7)' }, '-=0.5');
+        const dot = document.getElementById('cursor');
+        if (dot && !COARSE && !REDUCE) {
+            let x = window.innerWidth / 2, y = window.innerHeight / 2, tx = x, ty = y;
+            window.addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; }, { passive: true });
+            document.addEventListener('pointerover', e => {
+                dot.classList.toggle('act', !!e.target.closest('a, button, .proj-case'));
+            }, { passive: true });
+            const loop = () => {
+                if (!document.hidden) {
+                    x += (tx - x) * 0.18;
+                    y += (ty - y) * 0.18;
+                    dot.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+                }
+                requestAnimationFrame(loop);
+            };
+            requestAnimationFrame(loop);
+        } else if (dot) {
+            dot.style.display = 'none';
+        }
+    }
 
-    // 15. Skills Filter Tabs
-    const tabBtns = document.querySelectorAll('.tab-btn');
-    const skillCards = document.querySelectorAll('.skill-card');
+    /* ---------- Certificate, Internship & Young Turks PDF Handlers ---------- */
+    window.openCertModal = function (certId, triggerEl) {
+        const data = window.certData[certId];
+        const backdrop = document.getElementById('cert-modal-backdrop');
+        if (!data || !backdrop) return;
+        lastFocusedEl = triggerEl || document.activeElement;
+        document.getElementById('cert-modal-title').textContent = data.title;
+        document.getElementById('cert-modal-meta').textContent = data.issuer + ' · ' + data.date;
+        document.getElementById('cert-modal-summary').textContent = data.summary;
+        document.getElementById('cert-modal-pdf').href = data.pdfUrl;
+        document.getElementById('cert-modal-verify').href = data.verifyUrl;
+        const sc = document.getElementById('cert-modal-skills');
+        sc.innerHTML = '';
+        data.skills.forEach(s => {
+            const sp = document.createElement('span');
+            sp.className = 'pill';
+            sp.textContent = s;
+            sc.appendChild(sp);
+        });
+        loadModalImage(document.getElementById('cert-modal-media'), document.getElementById('cert-modal-img'), data.imgUrl, data.title);
+        backdrop.classList.add('open');
+        backdrop.setAttribute('aria-hidden', 'false');
+        lockPageScroll(true);
+        document.getElementById('cert-modal-close').focus();
+    };
+    window.closeCertModal = function () {
+        const backdrop = document.getElementById('cert-modal-backdrop');
+        if (!backdrop || !backdrop.classList.contains('open')) return;
+        backdrop.classList.remove('open');
+        backdrop.setAttribute('aria-hidden', 'true');
+        lockPageScroll(false);
+        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') lastFocusedEl.focus();
+    };
+    window.openInternModal = function (key, triggerEl) {
+        const data = window.internData[key];
+        const backdrop = document.getElementById('intern-modal-backdrop');
+        if (!data || !backdrop) return;
+        lastFocusedEl = triggerEl || document.activeElement;
+        document.getElementById('intern-modal-title').textContent = data.title;
+        document.getElementById('intern-modal-meta').textContent = data.company + ' · ' + data.meta;
+        document.getElementById('intern-modal-quote').textContent = '“' + data.quote + '”';
+        document.getElementById('intern-modal-pdf').href = data.pdfUrl;
+        document.getElementById('intern-modal-verify').href = data.verifyUrl;
+        loadModalImage(document.getElementById('intern-modal-media'), document.getElementById('intern-modal-img'), data.imgUrl, data.title);
+        backdrop.classList.add('open');
+        backdrop.setAttribute('aria-hidden', 'false');
+        lockPageScroll(true);
+        document.getElementById('intern-modal-close').focus();
+    };
+    window.closeInternProofModal = function () {
+        const backdrop = document.getElementById('intern-modal-backdrop');
+        if (!backdrop || !backdrop.classList.contains('open')) return;
+        backdrop.classList.remove('open');
+        backdrop.setAttribute('aria-hidden', 'true');
+        lockPageScroll(false);
+        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') lastFocusedEl.focus();
+    };
 
-    tabBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            tabBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
+    function bindInteractions() {
+        document.querySelectorAll('[data-cert]').forEach(btn => btn.addEventListener('click', () => window.openCertModal(btn.dataset.cert, btn)));
+        document.querySelectorAll('[data-intern]').forEach(btn => btn.addEventListener('click', () => window.openInternModal(btn.dataset.intern, btn)));
+        const cc = document.getElementById('cert-modal-close');
+        const ic = document.getElementById('intern-modal-close');
+        const cb = document.getElementById('cert-modal-backdrop');
+        const ib = document.getElementById('intern-modal-backdrop');
+        if (cc) cc.addEventListener('click', window.closeCertModal);
+        if (ic) ic.addEventListener('click', window.closeInternProofModal);
+        if (cb) cb.addEventListener('click', e => { if (e.target === cb) window.closeCertModal(); });
+        if (ib) ib.addEventListener('click', e => { if (e.target === ib) window.closeInternProofModal(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') { window.closeCertModal(); window.closeInternProofModal(); } });
 
-            const filter = btn.getAttribute('data-filter');
-
-            skillCards.forEach(card => {
-                const category = card.getAttribute('data-category');
-                if (filter === 'all' || category === filter) {
-                    card.style.display = 'block';
-                    gsap.fromTo(card, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.4 });
-                } else {
-                    card.style.display = 'none';
+        // Young Turks 2026 PDF Handler: open cleanly if placed, or prompt exact file path if missing
+        const ytBtn = document.getElementById('yt-pdf-btn');
+        if (ytBtn) {
+            ytBtn.addEventListener('click', async e => {
+                e.preventDefault();
+                const href = ytBtn.getAttribute('href');
+                if (window.location.protocol === 'file:') {
+                    window.open(href, '_blank', 'noopener,noreferrer');
+                    return;
+                }
+                try {
+                    const res = await fetch(href, { method: 'HEAD' });
+                    if (res.ok) {
+                        window.open(href, '_blank', 'noopener,noreferrer');
+                    } else {
+                        showToast('Please add PDF at: ' + href);
+                    }
+                } catch (_) {
+                    showToast('Please add PDF at: ' + href);
                 }
             });
-        });
-    });
+        }
 
-    // 16. VanillaTilt
-    if (typeof VanillaTilt !== 'undefined') {
-        VanillaTilt.init(document.querySelectorAll('[data-tilt]'), {
-            max: 12,
-            speed: 400,
-            glare: true,
-            "max-glare": 0.2,
-            scale: 1.02
-        });
-        
-        const avatarCard = document.querySelector('#avatar-card');
-        if (avatarCard) {
-            VanillaTilt.init(avatarCard, {
-                max: 15,
-                speed: 500,
-                glare: true,
-                "max-glare": 0.3
+        // Skills Filter Tabs
+        const tabs = document.querySelectorAll('.skill-tab');
+        const cards = document.querySelectorAll('.skill-card');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const f = tab.dataset.filter;
+                tabs.forEach(t => { t.classList.toggle('active', t === tab); t.setAttribute('aria-selected', String(t === tab)); });
+                cards.forEach(c => c.classList.toggle('is-hidden', f !== 'all' && c.dataset.category !== f));
+                if (typeof window.ScrollTrigger !== 'undefined') window.ScrollTrigger.refresh();
             });
-        }
+        });
+
+        // Contact controls (mailto & copy)
+        const email = 'sabavatmukeshchouhan@gmail.com';
+        const copyEmailBtn = document.getElementById('copy-email-btn');
+        const copyDraftBtn = document.getElementById('copy-draft-btn');
+        const form = document.getElementById('contact-form');
+        const copyText = (txt, ok) => {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(txt).then(() => showToast(ok), () => showToast(txt));
+            } else showToast(txt);
+        };
+        if (copyEmailBtn) copyEmailBtn.addEventListener('click', () => copyText(email, 'Copied: ' + email));
+        const buildDraft = () => ({
+            subject: (document.getElementById('c-subject')?.value || '').trim() || 'Portfolio Inquiry — Mukesh Chouhan',
+            body: `Hello Mukesh,\n\n${(document.getElementById('c-message')?.value || '').trim()}\n\nBest regards,\n${(document.getElementById('c-name')?.value || '').trim() || 'Recruiter'}`
+        });
+        if (copyDraftBtn) copyDraftBtn.addEventListener('click', () => {
+            const d = buildDraft();
+            copyText(`To: ${email}\nSubject: ${d.subject}\n\n${d.body}`, 'Email draft copied to clipboard');
+        });
+        if (form) form.addEventListener('submit', e => {
+            e.preventDefault();
+            const d = buildDraft();
+            window.location.href = `mailto:${email}?subject=${encodeURIComponent(d.subject)}&body=${encodeURIComponent(d.body)}`;
+            showToast('Opening your email client...');
+        });
     }
 
-    // Event delegation backup for interactive-cert cards
-    document.addEventListener('click', (e) => {
-        const certCard = e.target.closest('.interactive-cert');
-        if (certCard) {
-            const certId = certCard.getAttribute('data-cert-id');
-            if (certId && window.openCertModal) {
-                window.openCertModal(certId);
-            }
-        }
+    document.addEventListener('DOMContentLoaded', () => {
+        initPreloaderAndHeroMotion();
+        initScrollArchitecture();
+        initNavAndCursor();
+        bindInteractions();
     });
-
-    // Close modal on backdrop click
-    const certBackdrop = document.getElementById('cert-modal-backdrop');
-    if (certBackdrop) {
-        certBackdrop.addEventListener('click', (e) => {
-            if (e.target === certBackdrop) window.closeCertModal();
-        });
-    }
-
-    const internBackdrop = document.getElementById('intern-modal-backdrop');
-    if (internBackdrop) {
-        internBackdrop.addEventListener('click', (e) => {
-            if (e.target === internBackdrop) window.closeInternProofModal();
-        });
-    }
-});
+})();

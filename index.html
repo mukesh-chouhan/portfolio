@@ -1,1027 +1,750 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mukesh Chouhan | Cybersecurity & Software Developer Portfolio</title>
-    <meta name="description" content="Portfolio of Mukesh Chouhan - B.Tech Computer Science (Cyber Security) Student, Software Developer, and AI/ML Enthusiast.">
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Lenis Smooth Scroll CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.0.42/dist/lenis.css">
-    
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mukesh Chouhan — Cybersecurity &amp; Software Developer</title>
+  <meta name="description" content="Portfolio of Mukesh Chouhan — B.Tech Computer Science (Cyber Security) undergraduate, Software Developer, and AI/ML practitioner in Hyderabad.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/vendor/lenis.css">
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-    <!-- Premium Loading Preloader Curtain -->
-    <div class="preloader" id="preloader">
-        <div class="preloader-content">
-            <div class="preloader-logo">
-                <span class="logo-icon"><i class="fa-solid fa-shield-halved"></i></span>
-                <span class="logo-text">Mukesh<span class="highlight">.dev</span></span>
+<body class="is-locked">
+  <a class="sr-only" href="#hero">Skip to main content</a>
+
+  <!-- Preloader Sequence -->
+  <div id="pre" aria-hidden="true">
+    <div class="pre-code">INITIALIZING // 3D SECURITY ENGINE</div>
+    <div class="pre-track"><div class="pre-fill" id="pre-fill"></div></div>
+    <div class="pre-status"><span id="pre-pct">000</span>% READY</div>
+  </div>
+
+  <!-- Top Scroll Progress Rail -->
+  <div class="scroll-rail" aria-hidden="true">
+    <div class="scroll-rail-fill" id="scroll-rail-fill"></div>
+  </div>
+
+  <!-- Fixed 3D Stage & WebGL Fallback -->
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="webgl-fallback-bg" aria-hidden="true">
+    <div class="webgl-fallback-grid"></div>
+  </div>
+  <div class="cur-dot" id="cursor" aria-hidden="true"></div>
+
+  <!-- Fixed Navigation -->
+  <header class="nav" id="nav">
+    <a href="#hero" class="nav-brand" aria-label="Mukesh Chouhan Home">
+      <span class="brand-node" aria-hidden="true"></span>
+      <span>Mukesh Chouhan</span>
+      <span class="brand-tag">// SEC-DEV</span>
+    </a>
+
+    <nav class="navlinks" id="navlinks" aria-label="Primary Navigation">
+      <a href="#about" class="nav-link">About</a>
+      <a href="#education" class="nav-link">Education</a>
+      <a href="#skills" class="nav-link">Skills</a>
+      <a href="#experience" class="nav-link">Experience</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#certifications" class="nav-link">Credentials</a>
+      <a href="#achievements" class="nav-link">Achievements</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+
+    <a href="#contact" class="nav-cta">
+      <span>Contact</span>
+      <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+    </a>
+
+    <button type="button" class="nav-burger" id="nav-burger" aria-label="Toggle Menu" aria-controls="navlinks" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main class="page" id="top">
+    <!-- 01 · HERO -->
+    <section class="hero" id="hero">
+      <div class="hero-floor-scrim" aria-hidden="true"></div>
+
+      <div class="hero-shell">
+        <div class="hero-left">
+          <div class="hero-pill" id="hero-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>B.Tech CSE (Cyber Security) · Expected May 2027</span>
+          </div>
+
+          <div class="hero-3d-viewport" aria-label="Mukesh Chouhan 3D Typography">
+            <h1 class="sr-only">Mukesh Chouhan — Cybersecurity &amp; Software Developer</h1>
+            <div class="hero-3d-fallback-type" aria-hidden="true">
+              <span class="fb-name-top">MUKESH</span>
+              <span class="fb-name-sub">CHOUHAN</span>
             </div>
-            <div class="preloader-bar-container">
-                <div class="preloader-bar" id="preloader-bar"></div>
-            </div>
-        </div>
-    </div>
+          </div>
 
-    <!-- Custom Cursor -->
-    <div class="cursor-dot" id="cursor-dot"></div>
-    <div class="cursor-outline" id="cursor-outline"></div>
+          <h2 class="hero-headline" id="hero-headline">
+            Engineering <span class="hl-accent">Secure Software,</span> Cryptographic Systems &amp; AI Defense.
+          </h2>
 
-    <!-- Canvas Particle Background -->
-    <canvas id="bg-canvas"></canvas>
+          <div class="hero-roles" id="hero-roles">
+            <span class="role-chip">Cyber Security Analyst</span>
+            <span class="role-chip">Software Developer</span>
+            <span class="role-chip">AI / ML Practitioner</span>
+            <span class="role-chip">Java &amp; React Engineer</span>
+          </div>
 
-    <!-- Scroll Progress Indicator -->
-    <div class="scroll-progress-container">
-        <div class="scroll-progress-bar" id="scroll-progress"></div>
-    </div>
+          <p class="hero-lead" id="hero-lead">
+            I design access-controlled full-stack architectures, encryption suites, and ML threat scoring systems in Hyderabad, India. Move your pointer to interact with the 3D scene or scroll to continue.
+          </p>
 
-    <!-- Header Navigation -->
-    <header class="navbar" id="navbar">
-        <div class="nav-container">
-            <a href="#hero" class="nav-logo">
-                <span class="logo-icon"><i class="fa-solid fa-shield-halved"></i></span>
-                <span class="logo-text">Mukesh<span class="highlight">.dev</span></span>
+          <div class="hero-actions" id="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              <i class="fa-solid fa-code-branch" aria-hidden="true"></i>
+              <span>Explore Repositories (7)</span>
             </a>
-
-            <nav class="nav-menu" id="nav-menu">
-                <!-- Gliding Shared Layout Underline Pill -->
-                <div class="nav-active-pill" id="nav-active-pill"></div>
-
-                <a href="#hero" class="nav-link active" data-section="hero">Home</a>
-                <a href="#about" class="nav-link" data-section="about">About</a>
-                <a href="#skills" class="nav-link" data-section="skills">Skills</a>
-                <a href="#experience" class="nav-link" data-section="experience">Experience</a>
-                <a href="#projects" class="nav-link" data-section="projects">Projects</a>
-                <a href="#certifications" class="nav-link" data-section="certifications">Certifications</a>
-                <a href="#contact" class="nav-link" data-section="contact">Contact</a>
-            </nav>
-
-            <div class="nav-actions">
-                <a href="#contact" class="btn btn-primary btn-sm btn-glow">
-                    <span>Hire Me</span>
-                    <i class="fa-solid fa-paper-plane"></i>
-                </a>
-                <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation menu" onclick="toggleMobileMenu()">
-                    <i class="fa-solid fa-bars"></i>
-                </button>
-            </div>
+            <a href="https://www.linkedin.com/in/mukesh-chouhan-a65b12255/" target="_blank" rel="noopener noreferrer" class="btn">
+              <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+              <span>LinkedIn</span>
+            </a>
+            <a href="https://github.com/mukesh-chouhan" target="_blank" rel="noopener noreferrer" class="btn">
+              <i class="fa-brands fa-github" aria-hidden="true"></i>
+              <span>GitHub</span>
+            </a>
+          </div>
         </div>
-    </header>
 
-    <main id="main-content">
-        <!-- Hero Section -->
-        <section class="hero-section section active-section" id="hero">
-            <div class="hero-container">
-                <div class="hero-content">
-                    <div class="hero-badge">
-                        <span class="badge-dot"></span>
-                        <span>Open to Opportunities</span>
-                    </div>
-
-                    <h1 class="hero-title">
-                        Hi, I'm <span class="gradient-text">Mukesh</span><br>
-                        <span class="typing-text" id="typing-text"></span><span class="cursor-blink">|</span>
-                    </h1>
-
-                    <p class="hero-description">
-                        B.Tech Computer Science (Cyber Security) undergraduate passionate about building highly secure, resilient architectures, intelligent AI models, and scalable modern web applications.
-                    </p>
-
-                    <div class="hero-cta">
-                        <a href="#projects" class="btn btn-primary btn-glow">
-                            <span>View All Projects (7)</span>
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </a>
-                        <a href="https://www.linkedin.com/in/mukesh-chouhan-a65b12255/" target="_blank" class="btn btn-secondary">
-                            <i class="fa-brands fa-linkedin-in"></i>
-                            <span>LinkedIn Profile</span>
-                        </a>
-                    </div>
-
-                    <div class="hero-socials">
-                        <span class="social-label">Connect with me:</span>
-                        <a href="https://github.com/mukesh-chouhan" target="_blank" class="social-link" title="GitHub">
-                            <i class="fa-brands fa-github"></i>
-                        </a>
-                        <a href="https://www.linkedin.com/in/mukesh-chouhan-a65b12255/" target="_blank" class="social-link" title="LinkedIn">
-                            <i class="fa-brands fa-linkedin-in"></i>
-                        </a>
-                        <a href="mailto:sabavatmukeshchouhan@gmail.com" class="social-link" title="Email">
-                            <i class="fa-solid fa-envelope"></i>
-                        </a>
-                        <a href="tel:+916309739166" class="social-link" title="Phone">
-                            <i class="fa-solid fa-phone"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="hero-visual">
-                    <div class="avatar-card" id="avatar-card">
-                        <div class="glow-backdrop"></div>
-                        <img src="hero-avatar.jpg" alt="Mukesh Chouhan 3D Avatar" class="hero-avatar">
-                        
-                        <!-- Floating 3D Pills -->
-                        <div class="floating-pill pill-1">
-                            <i class="fa-solid fa-lock text-cyan"></i>
-                            <span>Cyber Security</span>
-                        </div>
-                        <div class="floating-pill pill-2">
-                            <i class="fa-brands fa-java text-purple"></i>
-                            <span>Java & Spring</span>
-                        </div>
-                        <div class="floating-pill pill-3">
-                            <i class="fa-brands fa-react text-blue"></i>
-                            <span>React Fullstack</span>
-                        </div>
-                        <div class="floating-pill pill-4">
-                            <i class="fa-solid fa-brain text-green"></i>
-                            <span>AI & Machine Learning</span>
-                        </div>
-                    </div>
-                </div>
+        <aside class="hero-portrait-wrap" id="hero-portrait-wrap">
+          <div class="hero-portrait-chassis" id="hero-portrait-chassis">
+            <div class="hero-portrait-header">
+              <span>[ID // 01-MC]</span>
+              <span>HYDERABAD · 17.385° N</span>
             </div>
-
-            <div class="hero-scroll-indicator">
-                <a href="#about" aria-label="Scroll to About section">
-                    <div class="mouse">
-                        <div class="wheel"></div>
-                    </div>
-                    <span>Scroll Down</span>
-                </a>
+            <div class="hero-portrait-stage" id="hero-portrait-stage">
+              <img src="assets/images/mukesh-profile.jpg" alt="Portrait of Mukesh Chouhan" id="hero-portrait-img">
+              <div class="hero-portrait-vignette" aria-hidden="true"></div>
             </div>
-        </section>
-
-        <!-- About Section -->
-        <section class="section about-section" id="about">
-            <div class="section-container">
-                <div class="section-header center">
-                    <span class="section-tag">WHO I AM</span>
-                    <h2 class="section-title">About <span class="gradient-text">Mukesh Chouhan</span></h2>
-                    <div class="section-divider"></div>
-                </div>
-
-                <div class="about-grid">
-                    <div class="about-card main-bio-card glass-card">
-                        <div class="bio-icon">
-                            <i class="fa-solid fa-user-shield"></i>
-                        </div>
-                        <h3>Passionate Cybersecurity & Software Engineer</h3>
-                        <p>
-                            I am a B.Tech Computer Science student specializing in Cybersecurity at the <strong>Institute of Aeronautical Engineering, Hyderabad</strong> (Expected Graduation May 2027). With a strong academic GPA of <strong>7.45/10.0</strong>, I combine solid fundamentals in Computer Networks, Data Structures & Algorithms, and Information Security with hands-on development expertise in Java, Spring Boot, React, and Machine Learning.
-                        </p>
-                        <p>
-                            My mission is to engineer software that is not only highly performant and user-centric, but fundamentally secure against cyber threats and vulnerabilities.
-                        </p>
-                    </div>
-
-                    <div class="stats-grid">
-                        <div class="stat-card glass-card">
-                            <div class="stat-icon"><i class="fa-solid fa-diagram-project"></i></div>
-                            <div class="stat-number" data-target="7">7</div>
-                            <div class="stat-label">GitHub Repositories</div>
-                        </div>
-
-                        <div class="stat-card glass-card">
-                            <div class="stat-icon"><i class="fa-solid fa-certificate"></i></div>
-                            <div class="stat-number" data-target="8">8</div>
-                            <div class="stat-label">Verified Certifications</div>
-                        </div>
-
-                        <div class="stat-card glass-card">
-                            <div class="stat-icon"><i class="fa-solid fa-briefcase"></i></div>
-                            <div class="stat-number" data-target="3">3</div>
-                            <div class="stat-label">Internship Experiences</div>
-                        </div>
-
-                        <div class="stat-card glass-card">
-                            <div class="stat-icon"><i class="fa-solid fa-graduation-cap"></i></div>
-                            <div class="stat-number" data-target="2027">2027</div>
-                            <div class="stat-label">Graduation Year (B.Tech)</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Education Container -->
-                <div class="education-container">
-                    <h3 class="subsection-title"><i class="fa-solid fa-graduation-cap"></i> Education Journey</h3>
-                    <div class="edu-timeline">
-                        <div class="edu-card glass-card">
-                            <div class="edu-header">
-                                <div>
-                                    <h4>Institute of Aeronautical Engineering, Hyderabad</h4>
-                                    <p class="degree">B.Tech in Computer Science and Engineering (Cyber Security)</p>
-                                </div>
-                                <div class="edu-meta">
-                                    <span class="badge badge-cyan">Expected May 2027</span>
-                                    <span class="gpa">GPA: 7.45 / 10.0</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="edu-card glass-card">
-                            <div class="edu-header">
-                                <div>
-                                    <h4>Sri Chaitanya Junior College, Hyderabad</h4>
-                                    <p class="degree">Intermediate (MPC)</p>
-                                </div>
-                                <div class="edu-meta">
-                                    <span class="badge badge-purple">May 2022</span>
-                                    <span class="gpa">Score: 81%</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="edu-card glass-card">
-                            <div class="edu-header">
-                                <div>
-                                    <h4>Bhagyanagar Model High School</h4>
-                                    <p class="degree">Secondary School Certificate</p>
-                                </div>
-                                <div class="edu-meta">
-                                    <span class="badge badge-green">May 2020</span>
-                                    <span class="gpa">GPA: 10.0 / 10.0</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div class="hero-portrait-footer">
+              <span>MUKESH CHOUHAN</span>
+              <span>IARE · CLASS OF 2027</span>
             </div>
-        </section>
+          </div>
+        </aside>
+      </div>
 
-        <!-- Technical Skills Section -->
-        <section class="section skills-section" id="skills">
-            <div class="section-container">
-                <div class="section-header center">
-                    <span class="section-tag">MY TECHNICAL STACK</span>
-                    <h2 class="section-title">Skills & <span class="gradient-text">Expertise</span></h2>
-                    <div class="section-divider"></div>
-                </div>
+      <div class="hero-scroll-bar">
+        <span>3D TEXTGEOMETRY · GPU MORPHING PARTICLES · LENIS</span>
+        <a href="#about" class="hero-scroll-hint">
+          <span class="hero-scroll-line" aria-hidden="true"></span>
+          <span>SCROLL TO ENTER CHAPTER 02 ↓</span>
+        </a>
+      </div>
+    </section>
 
-                <!-- Skills Category Tabs -->
-                <div class="skills-tabs">
-                    <button class="tab-btn active" data-filter="all">All Skills</button>
-                    <button class="tab-btn" data-filter="languages">Languages & DB</button>
-                    <button class="tab-btn" data-filter="frameworks">Frameworks & Libs</button>
-                    <button class="tab-btn" data-filter="security">Cybersecurity & Tools</button>
-                    <button class="tab-btn" data-filter="concepts">Core Concepts</button>
-                </div>
-
-                <div class="skills-grid" id="skills-grid">
-                    <!-- Languages -->
-                    <div class="skill-card glass-card" data-category="languages">
-                        <div class="skill-header">
-                            <i class="fa-brands fa-java skill-icon text-orange"></i>
-                            <span class="skill-name">Java</span>
-                            <span class="skill-percent">90%</span>
-                        </div>
-                        <div class="skill-bar"><div class="skill-progress" style="width: 0%;" data-target-width="90%"></div></div>
-                    </div>
-
-                    <div class="skill-card glass-card" data-category="languages">
-                        <div class="skill-header">
-                            <i class="fa-brands fa-python skill-icon text-blue"></i>
-                            <span class="skill-name">Python</span>
-                            <span class="skill-percent">88%</span>
-                        </div>
-                        <div class="skill-bar"><div class="skill-progress" style="width: 0%;" data-target-width="88%"></div></div>
-                    </div>
-
-                    <div class="skill-card glass-card" data-category="languages">
-                        <div class="skill-header">
-                            <i class="fa-brands fa-js skill-icon text-yellow"></i>
-                            <span class="skill-name">JavaScript</span>
-                            <span class="skill-percent">84%</span>
-                        </div>
-                        <div class="skill-bar"><div class="skill-progress" style="width: 0%;" data-target-width="84%"></div></div>
-                    </div>
-
-                    <div class="skill-card glass-card" data-category="languages">
-                        <div class="skill-header">
-                            <i class="fa-solid fa-database skill-icon text-cyan"></i>
-                            <span class="skill-name">MySQL & SQLite</span>
-                            <span class="skill-percent">88%</span>
-                        </div>
-                        <div class="skill-bar"><div class="skill-progress" style="width: 0%;" data-target-width="88%"></div></div>
-                    </div>
-
-                    <!-- Frameworks -->
-                    <div class="skill-card glass-card" data-category="frameworks">
-                        <div class="skill-header">
-                            <i class="fa-solid fa-leaf skill-icon text-green"></i>
-                            <span class="skill-name">Spring Boot</span>
-                            <span class="skill-percent">85%</span>
-                        </div>
-                        <div class="skill-bar"><div class="skill-progress" style="width: 0%;" data-target-width="85%"></div></div>
-                    </div>
-
-                    <div class="skill-card glass-card" data-category="frameworks">
-                        <div class="skill-header">
-                            <i class="fa-brands fa-react skill-icon text-blue"></i>
-                            <span class="skill-name">React & Vite</span>
-                            <span class="skill-percent">88%</span>
-                        </div>
-                        <div class="skill-bar"><div class="skill-progress" style="width: 0%;" data-target-width="88%"></div></div>
-                    </div>
-
-                    <div class="skill-card glass-card" data-category="frameworks">
-                        <div class="skill-header">
-                            <i class="fa-solid fa-cubes skill-icon text-purple"></i>
-                            <span class="skill-name">Hibernate ORM</span>
-                            <span class="skill-percent">80%</span>
-                        </div>
-                        <div class="skill-bar"><div class="skill-progress" style="width: 0%;" data-target-width="80%"></div></div>
-                    </div>
-
-                    <div class="skill-card glass-card" data-category="frameworks">
-                        <div class="skill-header">
-                            <i class="fa-solid fa-chart-line skill-icon text-red"></i>
-                            <span class="skill-name">Streamlit & CustomTkinter</span>
-                            <span class="skill-percent">82%</span>
-                        </div>
-                        <div class="skill-bar"><div class="skill-progress" style="width: 0%;" data-target-width="82%"></div></div>
-                    </div>
-
-                    <!-- Security & Tools -->
-                    <div class="skill-card glass-card" data-category="security">
-                        <div class="skill-header">
-                            <i class="fa-brands fa-linux skill-icon text-yellow"></i>
-                            <span class="skill-name">Linux OS</span>
-                            <span class="skill-percent">88%</span>
-                        </div>
-                        <div class="skill-bar"><div class="skill-progress" style="width: 0%;" data-target-width="88%"></div></div>
-                    </div>
-
-                    <div class="skill-card glass-card" data-category="security">
-                        <div class="skill-header">
-                            <i class="fa-solid fa-network-wired skill-icon text-cyan"></i>
-                            <span class="skill-name">Wireshark & Nmap</span>
-                            <span class="skill-percent">84%</span>
-                        </div>
-                        <div class="skill-bar"><div class="skill-progress" style="width: 0%;" data-target-width="84%"></div></div>
-                    </div>
-
-                    <div class="skill-card glass-card" data-category="security">
-                        <div class="skill-header">
-                            <i class="fa-solid fa-key skill-icon text-green"></i>
-                            <span class="skill-name">Cryptography (AES, RSA, Ciphers)</span>
-                            <span class="skill-percent">90%</span>
-                        </div>
-                        <div class="skill-bar"><div class="skill-progress" style="width: 0%;" data-target-width="90%"></div></div>
-                    </div>
-
-                    <div class="skill-card glass-card" data-category="security">
-                        <div class="skill-header">
-                            <i class="fa-brands fa-git-alt skill-icon text-orange"></i>
-                            <span class="skill-name">Git & GitHub</span>
-                            <span class="skill-percent">90%</span>
-                        </div>
-                        <div class="skill-bar"><div class="skill-progress" style="width: 0%;" data-target-width="90%"></div></div>
-                    </div>
-
-                    <!-- Core Concepts -->
-                    <div class="skill-card glass-card" data-category="concepts">
-                        <div class="skill-header">
-                            <i class="fa-solid fa-diagram-project skill-icon text-purple"></i>
-                            <span class="skill-name">Data Structures & Algorithms</span>
-                            <span class="skill-percent">86%</span>
-                        </div>
-                        <div class="skill-bar"><div class="skill-progress" style="width: 0%;" data-target-width="86%"></div></div>
-                    </div>
-
-                    <div class="skill-card glass-card" data-category="concepts">
-                        <div class="skill-header">
-                            <i class="fa-solid fa-shield-virus skill-icon text-green"></i>
-                            <span class="skill-name">Computer Networks & Security</span>
-                            <span class="skill-percent">90%</span>
-                        </div>
-                        <div class="skill-bar"><div class="skill-progress" style="width: 0%;" data-target-width="90%"></div></div>
-                    </div>
-
-                    <div class="skill-card glass-card" data-category="concepts">
-                        <div class="skill-header">
-                            <i class="fa-solid fa-gears skill-icon text-blue"></i>
-                            <span class="skill-name">OOP & DBMS</span>
-                            <span class="skill-percent">88%</span>
-                        </div>
-                        <div class="skill-bar"><div class="skill-progress" style="width: 0%;" data-target-width="88%"></div></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Professional Experience Section -->
-        <section class="section experience-section" id="experience">
-            <div class="section-container">
-                <div class="section-header center">
-                    <span class="section-tag">CAREER PATH & PROOF</span>
-                    <h2 class="section-title">Professional <span class="gradient-text">Experience</span></h2>
-                    <div class="section-divider"></div>
-                </div>
-
-                <div class="timeline">
-                    <!-- Line animation helper -->
-                    <div class="timeline-line-progress" id="timeline-line"></div>
-
-                    <!-- Item 1: YuvaIntern -->
-                    <div class="timeline-item">
-                        <div class="timeline-dot"><i class="fa-solid fa-user-shield"></i></div>
-                        <div class="timeline-content glass-card">
-                            <div class="timeline-header">
-                                <div>
-                                    <h3 class="company-name">YuvaIntern</h3>
-                                    <h4 class="job-title">Cyber Security Analyst Intern – Digital Services</h4>
-                                </div>
-                                <span class="timeline-date"><i class="fa-regular fa-calendar"></i> July 20, 2026</span>
-                            </div>
-                            <ul class="timeline-points">
-                                <li><i class="fa-solid fa-chevron-right"></i> Assisted in identifying and mitigating critical security risks across digital services and e-governance platforms.</li>
-                                <li><i class="fa-solid fa-chevron-right"></i> Applied cybersecurity best practices to analyze security threat vectors and support security control implementations.</li>
-                                <li><i class="fa-solid fa-chevron-right"></i> Contributed to compliance-focused security auditing while strengthening enterprise cybersecurity protocols.</li>
-                                <li><i class="fa-solid fa-chevron-right"></i> Improved practical risk assessment and vulnerability documentation through hands-on analyst tasks.</li>
-                            </ul>
-                            <div class="timeline-action">
-                                <button type="button" class="btn btn-secondary btn-sm" onclick="openInternModal('yuvaintern')">
-                                    <i class="fa-solid fa-certificate text-yellow"></i>
-                                    <span>View Official Internship Certificate PDF</span>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Item 2: Cloud Technologies -->
-                    <div class="timeline-item">
-                        <div class="timeline-dot"><i class="fa-solid fa-chart-pie"></i></div>
-                        <div class="timeline-content glass-card">
-                            <div class="timeline-header">
-                                <div>
-                                    <h3 class="company-name">Cloud Technologies</h3>
-                                    <h4 class="job-title">Software Trainee & Data Analytics Intern</h4>
-                                </div>
-                                <span class="timeline-date"><i class="fa-regular fa-calendar"></i> May 2025 (ID: CTIN-052425-56)</span>
-                            </div>
-                            <ul class="timeline-points">
-                                <li><i class="fa-solid fa-chevron-right"></i> Successfully worked as Software Trainee and Data Analytics Intern at Cloud Technologies, Hyderabad.</li>
-                                <li><i class="fa-solid fa-chevron-right"></i> Developed impactful data visualizations and conducted rigorous statistical analyses to identify trends and patterns.</li>
-                                <li><i class="fa-solid fa-chevron-right"></i> Prepared analytical business intelligence reports to translate complex raw data into actionable insights.</li>
-                            </ul>
-                            <div class="timeline-action">
-                                <button type="button" class="btn btn-secondary btn-sm" onclick="openInternModal('cloudtech')">
-                                    <i class="fa-solid fa-certificate text-yellow"></i>
-                                    <span>View Official Internship Certificate PDF</span>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Item 3: Octacomm Technologies -->
-                    <div class="timeline-item">
-                        <div class="timeline-dot"><i class="fa-solid fa-brain"></i></div>
-                        <div class="timeline-content glass-card">
-                            <div class="timeline-header">
-                                <div>
-                                    <h3 class="company-name">Octacomm Technologies</h3>
-                                    <h4 class="job-title">AI / ML Data Analyst Intern</h4>
-                                </div>
-                                <span class="timeline-date"><i class="fa-regular fa-calendar"></i> May 15 – 25, 2024</span>
-                            </div>
-                            <ul class="timeline-points">
-                                <li><i class="fa-solid fa-chevron-right"></i> Developed a Diabetes Prediction System leveraging Machine Learning algorithms including K-Means Clustering and Random Forest.</li>
-                                <li><i class="fa-solid fa-chevron-right"></i> Performed end-to-end data preprocessing, feature selection, and rigorous model evaluation, significantly improving prediction accuracy.</li>
-                                <li><i class="fa-solid fa-chevron-right"></i> Conducted extensive Exploratory Data Analysis (EDA) to extract actionable clinical insights from patient datasets.</li>
-                            </ul>
-                            <div class="timeline-action">
-                                <button type="button" class="btn btn-secondary btn-sm" onclick="openInternModal('octacomm')">
-                                    <i class="fa-solid fa-certificate text-yellow"></i>
-                                    <span>View Official Internship Certificate PDF</span>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Key Projects Section -->
-        <section class="section projects-section" id="projects">
-            <div class="section-container">
-                <div class="section-header center">
-                    <span class="section-tag">GITHUB REPOSITORIES</span>
-                    <h2 class="section-title">All Featured <span class="gradient-text">Projects (7)</span></h2>
-                    <div class="section-divider"></div>
-                </div>
-
-                <div class="projects-grid">
-                    <!-- Project 1 -->
-                    <div class="project-card glass-card" data-tilt>
-                        <div class="project-banner banner-1">
-                            <div class="banner-overlay"></div>
-                            <i class="fa-solid fa-shield-cat project-banner-icon"></i>
-                            <span class="project-date">July 2026</span>
-                        </div>
-                        <div class="project-body">
-                            <div class="project-tags">
-                                <span class="tag">Java</span>
-                                <span class="tag">Spring Boot</span>
-                                <span class="tag">React</span>
-                                <span class="tag">Security</span>
-                            </div>
-                            <h3 class="project-title">Secure Architecture for Online Education Platforms</h3>
-                            <p class="project-desc">
-                                Engineered a secure architecture model focused on robust data protection and proactive cyber threat prevention. Implemented JWT authentication, encryption protocols, and secure communication strategies to defend against OWASP vulnerabilities.
-                            </p>
-                            <div class="project-links">
-                                <a href="https://github.com/mukesh-chouhan/secure-architecture-online-education" target="_blank" class="btn-project-link">
-                                    <i class="fa-brands fa-github"></i> View Repository
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 2 -->
-                    <div class="project-card glass-card" data-tilt>
-                        <div class="project-banner banner-2">
-                            <div class="banner-overlay"></div>
-                            <i class="fa-solid fa-graduation-cap project-banner-icon"></i>
-                            <span class="project-date">Jul – Sep 2025</span>
-                        </div>
-                        <div class="project-body">
-                            <div class="project-tags">
-                                <span class="tag">React (Vite)</span>
-                                <span class="tag">Spring Boot</span>
-                                <span class="tag">MySQL</span>
-                                <span class="tag">JWT / RBAC</span>
-                            </div>
-                            <h3 class="project-title">Campus Placement Management System</h3>
-                            <p class="project-desc">
-                                Engineered a full-stack placement portal featuring JWT authentication, role-based access control (RBAC), automated eligibility verification, candidate analytics dashboards, and Spring Data JPA query optimizations.
-                            </p>
-                            <div class="project-links">
-                                <a href="https://github.com/mukesh-chouhan/campus-placement-management-system" target="_blank" class="btn-project-link">
-                                    <i class="fa-brands fa-github"></i> View Repository
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 3 -->
-                    <div class="project-card glass-card" data-tilt>
-                        <div class="project-banner banner-3">
-                            <div class="banner-overlay"></div>
-                            <i class="fa-solid fa-robot project-banner-icon"></i>
-                            <span class="project-date">Sep 2025</span>
-                        </div>
-                        <div class="project-body">
-                            <div class="project-tags">
-                                <span class="tag">Python</span>
-                                <span class="tag">Java</span>
-                                <span class="tag">Hibernate</span>
-                                <span class="tag">NLP</span>
-                            </div>
-                            <h3 class="project-title">Campus Assistance Chatbot</h3>
-                            <p class="project-desc">
-                                Designed an intelligent campus support chatbot featuring an NLP-based intent detection engine to render highly accurate automated query responses. Secured conversation logs and user profiles with encrypted transit pipelines.
-                            </p>
-                            <div class="project-links">
-                                <a href="https://github.com/mukesh-chouhan/Campus-assisstance-chatbot" target="_blank" class="btn-project-link">
-                                    <i class="fa-brands fa-github"></i> View Repository
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 4 -->
-                    <div class="project-card glass-card" data-tilt>
-                        <div class="project-banner banner-4">
-                            <div class="banner-overlay"></div>
-                            <i class="fa-solid fa-triangle-exclamation project-banner-icon"></i>
-                            <span class="project-date">GitHub Repo</span>
-                        </div>
-                        <div class="project-body">
-                            <div class="project-tags">
-                                <span class="tag">Python</span>
-                                <span class="tag">Streamlit</span>
-                                <span class="tag">Machine Learning</span>
-                                <span class="tag">Cyber Risk</span>
-                            </div>
-                            <h3 class="project-title">AI-Based Real-Time Cyber Risk Assessment</h3>
-                            <p class="project-desc">
-                                Working prototype that ingests cybersecurity telemetry events, trains machine learning models to score high-risk cyber events, and provides an interactive Streamlit dashboard for real-time risk scoring, alerts, and mitigation recommendations.
-                            </p>
-                            <div class="project-links">
-                                <a href="https://github.com/mukesh-chouhan/AI-Based-Cyber-Risk-Assesment-MA" target="_blank" class="btn-project-link">
-                                    <i class="fa-brands fa-github"></i> View Repository
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 5 -->
-                    <div class="project-card glass-card" data-tilt>
-                        <div class="project-banner banner-5">
-                            <div class="banner-overlay"></div>
-                            <i class="fa-solid fa-key project-banner-icon"></i>
-                            <span class="project-date">GitHub Repo</span>
-                        </div>
-                        <div class="project-body">
-                            <div class="project-tags">
-                                <span class="tag">Python</span>
-                                <span class="tag">CustomTkinter</span>
-                                <span class="tag">Cryptography</span>
-                                <span class="tag">AES / RSA</span>
-                            </div>
-                            <h3 class="project-title">Advanced Text Encryption Suite</h3>
-                            <p class="project-desc">
-                                A professional-grade desktop application for text and file encryption using industry-standard cryptographic algorithms. Features a modern, dark cybersecurity-themed CustomTkinter GUI for secure data obfuscation.
-                            </p>
-                            <div class="project-links">
-                                <a href="https://github.com/mukesh-chouhan/Advanced-Text-Encryption-Suite" target="_blank" class="btn-project-link">
-                                    <i class="fa-brands fa-github"></i> View Repository
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 6 -->
-                    <div class="project-card glass-card" data-tilt>
-                        <div class="project-banner banner-6">
-                            <div class="banner-overlay"></div>
-                            <i class="fa-solid fa-file-image project-banner-icon"></i>
-                            <span class="project-date">GitHub Repo</span>
-                        </div>
-                        <div class="project-body">
-                            <div class="project-tags">
-                                <span class="tag">Python</span>
-                                <span class="tag">NumPy</span>
-                                <span class="tag">Pillow</span>
-                                <span class="tag">Image Encryption</span>
-                            </div>
-                            <h3 class="project-title">PIXELCRYPT — Image Encryption & Manipulation</h3>
-                            <p class="project-desc">
-                                Educational platform designed to demonstrate reversible image obfuscation and encryption via direct pixel array manipulation and matrix transformations to protect visual content from unauthorized access.
-                            </p>
-                            <div class="project-links">
-                                <a href="https://github.com/mukesh-chouhan/SCT_CS_2" target="_blank" class="btn-project-link">
-                                    <i class="fa-brands fa-github"></i> View Repository
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 7 -->
-                    <div class="project-card glass-card" data-tilt>
-                        <div class="project-banner banner-7">
-                            <div class="banner-overlay"></div>
-                            <i class="fa-solid fa-lock project-banner-icon"></i>
-                            <span class="project-date">GitHub Repo</span>
-                        </div>
-                        <div class="project-body">
-                            <div class="project-tags">
-                                <span class="tag">Python</span>
-                                <span class="tag">Cybersecurity</span>
-                                <span class="tag">Caesar Cipher</span>
-                                <span class="tag">CLI Utility</span>
-                            </div>
-                            <h3 class="project-title">ProtonCipher — Text Shift & Cipher Utility</h3>
-                            <p class="project-desc">
-                                Lightweight cybersecurity toolkit engineered to perform custom text shift ciphers, key-based message encoding, decryption verification, and cryptographic payload inspection.
-                            </p>
-                            <div class="project-links">
-                                <a href="https://github.com/mukesh-chouhan/SCT_CS_1" target="_blank" class="btn-project-link">
-                                    <i class="fa-brands fa-github"></i> View Repository
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Certifications Section -->
-        <section class="section cert-section" id="certifications">
-            <div class="section-container">
-                <div class="section-header center">
-                    <span class="section-tag">VERIFIED CREDENTIALS & PROOF</span>
-                    <h2 class="section-title">Certifications & <span class="gradient-text">Badges (8)</span></h2>
-                    <p class="section-subtitle">Click any certificate card below to view the official clear certificate document.</p>
-                    <div class="section-divider"></div>
-                </div>
-
-                <div class="cert-grid">
-                    <!-- Cert 1: AWS -->
-                    <div class="cert-card glass-card interactive-cert" data-cert-id="aws" onclick="openCertModal('aws')">
-                        <div class="cert-icon-wrap cloud"><i class="fa-brands fa-aws"></i></div>
-                        <div class="cert-details">
-                            <h4>AWS Cloud Practitioner Essentials</h4>
-                            <p class="cert-issuer">Amazon Web Services</p>
-                            <span class="cert-date"><i class="fa-regular fa-calendar"></i> Completed July 09, 2026</span>
-                            <span class="click-hint" onclick="openCertModal('aws')"><i class="fa-solid fa-file-pdf"></i> View Clear PDF Certificate</span>
-                        </div>
-                    </div>
-
-                    <!-- Cert 2: Infosys Cyber Security & Applied Ethical Hacking -->
-                    <div class="cert-card glass-card interactive-cert" data-cert-id="infosys-cyber" onclick="openCertModal('infosys-cyber')">
-                        <div class="cert-icon-wrap hacking"><i class="fa-solid fa-user-ninja"></i></div>
-                        <div class="cert-details">
-                            <h4>Cyber Security & Applied Ethical Hacking</h4>
-                            <p class="cert-issuer">Infosys Springboard</p>
-                            <span class="cert-date"><i class="fa-regular fa-calendar"></i> May 23, 2025</span>
-                            <span class="click-hint" onclick="openCertModal('infosys-cyber')"><i class="fa-solid fa-file-pdf"></i> View Clear PDF Certificate</span>
-                        </div>
-                    </div>
-
-                    <!-- Cert 3: Infosys Complete Ethical Hacking Course -->
-                    <div class="cert-card glass-card interactive-cert" data-cert-id="infosys-ethical" onclick="openCertModal('infosys-ethical')">
-                        <div class="cert-icon-wrap hacking"><i class="fa-solid fa-shield-cat"></i></div>
-                        <div class="cert-details">
-                            <h4>Complete Ethical Hacking Course with Case Studies</h4>
-                            <p class="cert-issuer">Infosys Springboard</p>
-                            <span class="cert-date"><i class="fa-regular fa-calendar"></i> May 23, 2025</span>
-                            <span class="click-hint" onclick="openCertModal('infosys-ethical')"><i class="fa-solid fa-file-pdf"></i> View Clear PDF Certificate</span>
-                        </div>
-                    </div>
-
-                    <!-- Cert 4: Infosys Mastering Ethical Hacking -->
-                    <div class="cert-card glass-card interactive-cert" data-cert-id="infosys-mastering" onclick="openCertModal('infosys-mastering')">
-                        <div class="cert-icon-wrap hacking"><i class="fa-solid fa-laptop-code"></i></div>
-                        <div class="cert-details">
-                            <h4>Mastering Ethical Hacking</h4>
-                            <p class="cert-issuer">Infosys Springboard</p>
-                            <span class="cert-date"><i class="fa-regular fa-calendar"></i> May 23, 2025</span>
-                            <span class="click-hint" onclick="openCertModal('infosys-mastering')"><i class="fa-solid fa-file-pdf"></i> View Clear PDF Certificate</span>
-                        </div>
-                    </div>
-
-                    <!-- Cert 5: Infosys Hacker Tactics Awareness Training -->
-                    <div class="cert-card glass-card interactive-cert" data-cert-id="infosys-tactics" onclick="openCertModal('infosys-tactics')">
-                        <div class="cert-icon-wrap hacking"><i class="fa-solid fa-user-secret"></i></div>
-                        <div class="cert-details">
-                            <h4>Cyber Security and Hacker Tactics Awareness Training</h4>
-                            <p class="cert-issuer">Infosys Springboard</p>
-                            <span class="cert-date"><i class="fa-regular fa-calendar"></i> May 23, 2025</span>
-                            <span class="click-hint" onclick="openCertModal('infosys-tactics')"><i class="fa-solid fa-file-pdf"></i> View Clear PDF Certificate</span>
-                        </div>
-                    </div>
-
-                    <!-- Cert 6: Oracle Agentic AI -->
-                    <div class="cert-card glass-card interactive-cert" data-cert-id="oracle" onclick="openCertModal('oracle')">
-                        <div class="cert-icon-wrap ai"><i class="fa-solid fa-robot"></i></div>
-                        <div class="cert-details">
-                            <h4>Agentic AI Certified Foundations Associate</h4>
-                            <p class="cert-issuer">Oracle</p>
-                            <span class="cert-date"><i class="fa-regular fa-calendar"></i> July 2026</span>
-                            <span class="click-hint" onclick="openCertModal('oracle')"><i class="fa-solid fa-eye"></i> View Verified Proof</span>
-                        </div>
-                    </div>
-
-                    <!-- Cert 7: Hackviser -->
-                    <div class="cert-card glass-card interactive-cert" data-cert-id="hackviser" onclick="openCertModal('hackviser')">
-                        <div class="cert-icon-wrap security"><i class="fa-solid fa-shield-virus"></i></div>
-                        <div class="cert-details">
-                            <h4>Certified Cybersecurity Foundations</h4>
-                            <p class="cert-issuer">Hackviser</p>
-                            <span class="cert-date"><i class="fa-regular fa-calendar"></i> July 2026</span>
-                            <span class="click-hint" onclick="openCertModal('hackviser')"><i class="fa-solid fa-eye"></i> View Verified Proof</span>
-                        </div>
-                    </div>
-
-                    <!-- Cert 8: TATA Forage -->
-                    <div class="cert-card glass-card interactive-cert" data-cert-id="tata" onclick="openCertModal('tata')">
-                        <div class="cert-icon-wrap analyst"><i class="fa-solid fa-user-gear"></i></div>
-                        <div class="cert-details">
-                            <h4>Cybersecurity Analyst Job Simulation</h4>
-                            <p class="cert-issuer">TATA Forage</p>
-                            <span class="cert-date"><i class="fa-regular fa-calendar"></i> July 2026</span>
-                            <span class="click-hint" onclick="openCertModal('tata')"><i class="fa-solid fa-eye"></i> View Verified Proof</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section class="section contact-section" id="contact">
-            <div class="section-container">
-                <div class="section-header center">
-                    <span class="section-tag">GET IN TOUCH</span>
-                    <h2 class="section-title">Let's Work <span class="gradient-text">Together</span></h2>
-                    <div class="section-divider"></div>
-                </div>
-
-                <div class="contact-grid">
-                    <div class="contact-info-card glass-card">
-                        <h3>Contact Details</h3>
-                        <p class="contact-intro">Feel free to reach out for software development roles, cybersecurity research, internships, or collaboration opportunities.</p>
-
-                        <div class="info-list">
-                            <div class="info-item">
-                                <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
-                                <div>
-                                    <span class="info-title">Email</span>
-                                    <a href="mailto:sabavatmukeshchouhan@gmail.com" class="info-value">sabavatmukeshchouhan@gmail.com</a>
-                                </div>
-                            </div>
-
-                            <div class="info-item">
-                                <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
-                                <div>
-                                    <span class="info-title">Phone / Mobile</span>
-                                    <a href="tel:+916309739166" class="info-value">+91-6309739166</a>
-                                </div>
-                            </div>
-
-                            <div class="info-item">
-                                <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
-                                <div>
-                                    <span class="info-title">Location</span>
-                                    <span class="info-value">Hyderabad, Telangana, India</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="contact-socials">
-                            <h4>Follow Me</h4>
-                            <div class="social-icons">
-                                <a href="https://github.com/mukesh-chouhan" target="_blank" class="social-box" title="GitHub"><i class="fa-brands fa-github"></i></a>
-                                <a href="https://www.linkedin.com/in/mukesh-chouhan-a65b12255/" target="_blank" class="social-box" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="contact-form-card glass-card">
-                        <form id="contact-form" onsubmit="event.preventDefault(); showContactAlert();">
-                            <div class="form-group">
-                                <label for="name">Your Name</label>
-                                <input type="text" id="name" required placeholder="John Doe">
-                            </div>
-
-                            <div class="form-group">
-                                <label for="email">Your Email</label>
-                                <input type="email" id="email" required placeholder="john@example.com">
-                            </div>
-
-                            <div class="form-group">
-                                <label for="subject">Subject</label>
-                                <input type="text" id="subject" required placeholder="Job Opportunity / Project Inquiry">
-                            </div>
-
-                            <div class="form-group">
-                                <label for="message">Message</label>
-                                <textarea id="message" rows="5" required placeholder="Hello Mukesh, I'd like to discuss..."></textarea>
-                            </div>
-
-                            <button type="submit" class="btn btn-primary btn-glow w-100">
-                                <span>Send Message</span>
-                                <i class="fa-solid fa-paper-plane"></i>
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-container">
-            <div class="footer-brand">
-                <a href="#hero" class="nav-logo">
-                    <span class="logo-icon"><i class="fa-solid fa-shield-halved"></i></span>
-                    <span class="logo-text">Mukesh<span class="highlight">.dev</span></span>
-                </a>
-                <p>Building secure, high-performance software applications.</p>
-            </div>
-            <div class="footer-copy">
-                <p>&copy; 2026 Mukesh Chouhan. All rights reserved.</p>
-            </div>
+    <!-- 02 · ABOUT -->
+    <section class="sec" id="about">
+      <div class="wrap">
+        <div class="chapter-banner">
+          <div class="sec-kicker">02 // Identity &amp; Overview</div>
+          <h2 class="giant-title" data-kinetic="slide">WHO AM I?</h2>
+          <p class="sec-subtitle">Cybersecurity analyst and software engineer building resilient digital systems at the Institute of Aeronautical Engineering, Hyderabad.</p>
         </div>
+
+        <div class="about-grid">
+          <div class="panel about-copy" data-reveal="up">
+            <p class="about-lead">
+              Built at the intersection of offensive/defensive security principles and structured full-stack software engineering.
+            </p>
+            <p>
+              Currently pursuing a B.Tech in Computer Science and Engineering (Cyber Security) at IARE, Hyderabad (Class of 2027), I focus on cryptographic software utilities, RBAC/JWT enterprise architectures, network telemetry, and applied machine learning.
+            </p>
+            <p>
+              Across verified placements at YuvaIntern, Cloud Technologies, and Octacomm Technologies—paired with national recognition at Naukri Campus Young Turks 2026 (97.80 percentile)—every milestone in this portfolio is backed by live code and official documentation.
+            </p>
+
+            <div class="telemetry-grid">
+              <div class="stat-cell"><div class="stat-val" data-count="7">7</div><div class="stat-lbl">GitHub Repos</div></div>
+              <div class="stat-cell"><div class="stat-val" data-count="8">8</div><div class="stat-lbl">Credentials</div></div>
+              <div class="stat-cell"><div class="stat-val" data-count="3">3</div><div class="stat-lbl">Internships</div></div>
+              <div class="stat-cell"><div class="stat-val">97.8%</div><div class="stat-lbl">Young Turks</div></div>
+            </div>
+          </div>
+
+          <figure class="panel about-portrait-stack" id="about-portrait">
+            <span class="about-portrait-bg-tag">SEC-DEV // HYDERABAD</span>
+            <div class="about-portrait-frame" id="about-portrait-frame">
+              <img src="assets/images/mukesh-profile.jpg" alt="Portrait of Mukesh Chouhan" loading="lazy">
+            </div>
+            <figcaption class="about-portrait-cap">
+              <span>MUKESH CHOUHAN</span>
+              <span>GPA 7.45 / 10.0</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · EDUCATION -->
+    <section class="sec" id="education">
+      <div class="wrap">
+        <div class="chapter-banner">
+          <div class="sec-kicker">03 // Academic Record</div>
+          <h2 class="giant-title" data-kinetic="tighten">FOUNDATIONS</h2>
+          <p class="sec-subtitle">Continuous progression across computer science, cybersecurity engineering, and quantitative core coursework.</p>
+        </div>
+
+        <div class="timeline-stage" data-timeline="edu">
+          <div class="timeline-rail" aria-hidden="true"><div class="timeline-rail-progress" id="edu-rail-progress"></div></div>
+
+          <article class="panel timeline-card" data-reveal="left">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="tl-head">
+              <div>
+                <h3>Institute of Aeronautical Engineering, Hyderabad</h3>
+                <div class="tl-org">B.Tech in Computer Science and Engineering (Cyber Security)</div>
+              </div>
+              <span class="tl-badge">Expected May 2027 · GPA: 7.45 / 10.0</span>
+            </div>
+            <p class="tl-desc">Specialized coursework spanning Network Security, Cryptography, Operating Systems, Data Structures &amp; Algorithms, DBMS, and Java/React software development.</p>
+          </article>
+
+          <article class="panel timeline-card" data-reveal="left">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="tl-head">
+              <div>
+                <h3>Sri Chaitanya Junior College, Hyderabad</h3>
+                <div class="tl-org">Intermediate Education — MPC (Mathematics, Physics, Chemistry)</div>
+              </div>
+              <span class="tl-badge">May 2022 · Score: 81%</span>
+            </div>
+            <p class="tl-desc">Built analytical foundations in discrete logic, calculus, physics, and structured problem solving prior to undergraduate computer science studies.</p>
+          </article>
+
+          <article class="panel timeline-card" data-reveal="left">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="tl-head">
+              <div>
+                <h3>Bhagyanagar Model High School</h3>
+                <div class="tl-org">Secondary School Certificate (SSC)</div>
+              </div>
+              <span class="tl-badge">May 2020 · GPA: 10.0 / 10.0</span>
+            </div>
+            <p class="tl-desc">Graduated with a perfect 10.0 / 10.0 cumulative GPA across secondary academic examinations.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · TECHNICAL SKILLS -->
+    <section class="sec" id="skills">
+      <div class="wrap">
+        <div class="chapter-banner">
+          <div class="sec-kicker">04 // Engineering Arsenal</div>
+          <h2 class="giant-title" data-kinetic="slide">TECH STACK</h2>
+          <p class="sec-subtitle">Interactive capability matrix grouping every language, framework, security tool, and computer science foundation used across production &amp; research codebases.</p>
+        </div>
+
+        <div class="skill-tabs" role="tablist" aria-label="Filter Technical Skills">
+          <button type="button" class="skill-tab active" data-filter="all" role="tab" aria-selected="true">All Stack (15)</button>
+          <button type="button" class="skill-tab" data-filter="lang" role="tab" aria-selected="false">Languages &amp; DB</button>
+          <button type="button" class="skill-tab" data-filter="framework" role="tab" aria-selected="false">Frameworks &amp; Libs</button>
+          <button type="button" class="skill-tab" data-filter="security" role="tab" aria-selected="false">Cybersecurity &amp; Tools</button>
+          <button type="button" class="skill-tab" data-filter="core" role="tab" aria-selected="false">Core Concepts</button>
+        </div>
+
+        <div class="skills-matrix" id="skills-grid">
+          <div class="skill-card" data-category="lang" data-reveal="up"><div class="skill-card-top"><div class="skill-ico"><i class="fa-brands fa-java"></i></div><span class="skill-domain-code">LANG // JVM</span></div><div class="skill-name">Java</div><div class="skill-cat">Languages &amp; DB</div></div>
+          <div class="skill-card" data-category="lang" data-reveal="up"><div class="skill-card-top"><div class="skill-ico"><i class="fa-brands fa-python"></i></div><span class="skill-domain-code">LANG // SEC-AI</span></div><div class="skill-name">Python</div><div class="skill-cat">Languages &amp; DB</div></div>
+          <div class="skill-card" data-category="lang" data-reveal="up"><div class="skill-card-top"><div class="skill-ico"><i class="fa-brands fa-js"></i></div><span class="skill-domain-code">LANG // WEB</span></div><div class="skill-name">JavaScript</div><div class="skill-cat">Languages &amp; DB</div></div>
+          <div class="skill-card" data-category="lang" data-reveal="up"><div class="skill-card-top"><div class="skill-ico"><i class="fa-solid fa-database"></i></div><span class="skill-domain-code">DATA // SQL</span></div><div class="skill-name">MySQL &amp; SQLite</div><div class="skill-cat">Languages &amp; DB</div></div>
+
+          <div class="skill-card" data-category="framework" data-reveal="up"><div class="skill-card-top"><div class="skill-ico"><i class="fa-solid fa-leaf"></i></div><span class="skill-domain-code">API // BACKEND</span></div><div class="skill-name">Spring Boot</div><div class="skill-cat">Frameworks &amp; Libs</div></div>
+          <div class="skill-card" data-category="framework" data-reveal="up"><div class="skill-card-top"><div class="skill-ico"><i class="fa-brands fa-react"></i></div><span class="skill-domain-code">UI // FRONTEND</span></div><div class="skill-name">React &amp; Vite</div><div class="skill-cat">Frameworks &amp; Libs</div></div>
+          <div class="skill-card" data-category="framework" data-reveal="up"><div class="skill-card-top"><div class="skill-ico"><i class="fa-solid fa-layer-group"></i></div><span class="skill-domain-code">PERSIST // ORM</span></div><div class="skill-name">Hibernate ORM</div><div class="skill-cat">Frameworks &amp; Libs</div></div>
+          <div class="skill-card" data-category="framework" data-reveal="up"><div class="skill-card-top"><div class="skill-ico"><i class="fa-solid fa-window-maximize"></i></div><span class="skill-domain-code">APP // PYTHON-UI</span></div><div class="skill-name">Streamlit &amp; CustomTkinter</div><div class="skill-cat">Frameworks &amp; Libs</div></div>
+
+          <div class="skill-card" data-category="security" data-reveal="up"><div class="skill-card-top"><div class="skill-ico"><i class="fa-brands fa-linux"></i></div><span class="skill-domain-code">SYS // KERNEL</span></div><div class="skill-name">Linux OS</div><div class="skill-cat">Cybersecurity &amp; Tools</div></div>
+          <div class="skill-card" data-category="security" data-reveal="up"><div class="skill-card-top"><div class="skill-ico"><i class="fa-solid fa-network-wired"></i></div><span class="skill-domain-code">SEC // RECON</span></div><div class="skill-name">Wireshark &amp; Nmap</div><div class="skill-cat">Cybersecurity &amp; Tools</div></div>
+          <div class="skill-card" data-category="security" data-reveal="up"><div class="skill-card-top"><div class="skill-ico"><i class="fa-solid fa-key"></i></div><span class="skill-domain-code">SEC // CIPHER</span></div><div class="skill-name">Cryptography (AES, RSA, Ciphers)</div><div class="skill-cat">Cybersecurity &amp; Tools</div></div>
+          <div class="skill-card" data-category="security" data-reveal="up"><div class="skill-card-top"><div class="skill-ico"><i class="fa-brands fa-git-alt"></i></div><span class="skill-domain-code">OPS // SCM</span></div><div class="skill-name">Git &amp; GitHub</div><div class="skill-cat">Cybersecurity &amp; Tools</div></div>
+
+          <div class="skill-card" data-category="core" data-reveal="up"><div class="skill-card-top"><div class="skill-ico"><i class="fa-solid fa-diagram-project"></i></div><span class="skill-domain-code">CORE // ALGO</span></div><div class="skill-name">Data Structures &amp; Algorithms</div><div class="skill-cat">Core Concepts</div></div>
+          <div class="skill-card" data-category="core" data-reveal="up"><div class="skill-card-top"><div class="skill-ico"><i class="fa-solid fa-shield-halved"></i></div><span class="skill-domain-code">CORE // NET</span></div><div class="skill-name">Computer Networks &amp; Security</div><div class="skill-cat">Core Concepts</div></div>
+          <div class="skill-card" data-category="core" data-reveal="up"><div class="skill-card-top"><div class="skill-ico"><i class="fa-solid fa-cubes"></i></div><span class="skill-domain-code">CORE // ARCH</span></div><div class="skill-name">OOP &amp; DBMS</div><div class="skill-cat">Core Concepts</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · EXPERIENCE (MY JOURNEY) -->
+    <section class="sec" id="experience">
+      <div class="wrap">
+        <div class="chapter-banner">
+          <div class="sec-kicker">05 // Verified Fieldwork</div>
+          <h2 class="giant-title" data-kinetic="tighten">MY JOURNEY</h2>
+          <p class="sec-subtitle">Scroll-synchronized timeline across all verified internships and technical bootcamp placements.</p>
+        </div>
+
+        <div class="timeline-stage" data-timeline="exp">
+          <div class="timeline-rail" aria-hidden="true"><div class="timeline-rail-progress" id="exp-rail-progress"></div></div>
+
+          <article class="panel timeline-card" data-reveal="left">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="tl-head">
+              <div>
+                <h3>Cyber Security Analyst Intern – Digital Services</h3>
+                <div class="tl-org">YuvaIntern (NSDC Partner)</div>
+              </div>
+              <span class="tl-badge">Issued July 20, 2026</span>
+            </div>
+            <p class="tl-desc">Applied digital security analysis, threat evaluation, and practical defensive workflows across digital service infrastructure.</p>
+            <div class="tl-actions">
+              <button type="button" class="btn btn-sm btn-primary" data-intern="yuvaintern">View Official Proof</button>
+              <a href="https://yuvaintern.com" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Issuer Portal</a>
+            </div>
+          </article>
+
+          <article class="panel timeline-card" data-reveal="left">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="tl-head">
+              <div>
+                <h3>Software Trainee &amp; Data Analytics Intern</h3>
+                <div class="tl-org">Cloud Technologies, Hyderabad</div>
+              </div>
+              <span class="tl-badge">May 05 – 24, 2025 · ID: CTIN-052425-56</span>
+            </div>
+            <p class="tl-desc">Engineered software modules and analytical data pipelines in Hyderabad with a focus on structured data handling and reliable delivery.</p>
+            <div class="tl-actions">
+              <button type="button" class="btn btn-sm btn-primary" data-intern="cloudtech">View Official Proof</button>
+            </div>
+          </article>
+
+          <article class="panel timeline-card" data-reveal="left">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="tl-head">
+              <div>
+                <h3>AI / ML Data Analyst Intern</h3>
+                <div class="tl-org">Octacomm Technologies Pvt Ltd</div>
+              </div>
+              <span class="tl-badge">May 15 – 25, 2024 · Ignite Bootcamp</span>
+            </div>
+            <p class="tl-desc">Completed fieldwork in AI with Data Analytics, building and validating a machine-learning Diabetes Prediction System pipeline.</p>
+            <div class="tl-actions">
+              <button type="button" class="btn btn-sm btn-primary" data-intern="octacomm">View Official Proof</button>
+              <a href="https://octacomm.io" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Octacomm</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · PROJECTS (Pinned Horizontal Case Study Showcase) -->
+    <section class="sec projects-section" id="projects">
+      <div class="projects-topbar">
+        <div class="chapter-banner" style="margin-bottom:0;">
+          <div class="sec-kicker">06 // Selected Case Studies</div>
+          <h2 class="giant-title" data-kinetic="zoom">SELECTED WORKS</h2>
+          <p class="sec-subtitle">Scroll horizontally through all 7 open-source engineering, cybersecurity, and AI systems with dedicated interface visualizations.</p>
+        </div>
+        <div class="projects-counter" id="projects-counter">CASE 01 / 07</div>
+      </div>
+
+      <div class="projects-pin-viewport" id="projects-pin-viewport">
+        <div class="projects-track" id="projects-track">
+          <!-- Project 1: Secure Architecture for Online Education Platforms -->
+          <article class="proj-case">
+            <div class="proj-visual">
+              <span class="proj-idx-badge">01 // SEC-ARCH</span>
+              <span class="proj-date-badge">July 2026</span>
+              <svg viewBox="0 0 640 360" fill="none" aria-hidden="true">
+                <defs><linearGradient id="g1" x1="0" y1="0" x2="640" y2="360"><stop stop-color="#3b82f6" stop-opacity=".24"/><stop offset="1" stop-color="#8b5cf6" stop-opacity=".18"/></linearGradient></defs>
+                <rect width="640" height="360" fill="url(#g1)"/>
+                <path d="M50 180 H185 M275 180 H365 M455 180 H590" stroke="#3b82f6" stroke-width="2" stroke-dasharray="6 6"/>
+                <rect x="44" y="130" width="140" height="100" rx="14" fill="#091124" stroke="#3b82f6" stroke-width="1.5"/>
+                <text x="114" y="175" fill="#bfdbfe" font-family="monospace" font-size="13" text-anchor="middle">TLS GATEWAY</text>
+                <text x="114" y="198" fill="#64748b" font-family="monospace" font-size="11" text-anchor="middle">SESSION GUARD</text>
+                <polygon points="320,104 384,138 384,212 320,256 256,212 256,138" fill="#0d1530" stroke="#8b5cf6" stroke-width="2"/>
+                <text x="320" y="176" fill="#f8fafc" font-family="monospace" font-size="13" text-anchor="middle">ZERO-TRUST</text>
+                <text x="320" y="198" fill="#a78bfa" font-family="monospace" font-size="11" text-anchor="middle">RBAC + JWT</text>
+                <rect x="456" y="130" width="140" height="100" rx="14" fill="#091124" stroke="#34d399" stroke-width="1.5"/>
+                <text x="526" y="175" fill="#d1fae5" font-family="monospace" font-size="13" text-anchor="middle">EDU VAULT</text>
+                <text x="526" y="198" fill="#34d399" font-family="monospace" font-size="11" text-anchor="middle">VERIFIED OK</text>
+                <rect x="44" y="268" width="552" height="44" rx="10" fill="rgba(5,6,10,0.72)" stroke="rgba(59,130,246,0.3)"/>
+                <text x="64" y="295" fill="#93c5fd" font-family="monospace" font-size="12">AUTHZ AUDIT :: TOKEN VALID · POLICY ENFORCED · SPRING BOOT + REACT</text>
+              </svg>
+            </div>
+            <div class="proj-body">
+              <h3>Secure Architecture for Online Education Platforms</h3>
+              <p>Security-first full-stack architecture safeguarding online course streams, session boundaries, and multi-role access control.</p>
+              <div class="pill-row"><span class="pill">Java</span><span class="pill">Spring Boot</span><span class="pill">React</span><span class="pill">Security</span></div>
+              <div><a href="https://github.com/mukesh-chouhan/secure-architecture-online-education" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary"><i class="fa-brands fa-github"></i><span>Source Code</span></a></div>
+            </div>
+          </article>
+
+          <!-- Project 2: Campus Placement Management System -->
+          <article class="proj-case">
+            <div class="proj-visual">
+              <span class="proj-idx-badge">02 // RECRUIT-SYS</span>
+              <span class="proj-date-badge">Jul – Sep 2025</span>
+              <svg viewBox="0 0 640 360" fill="none" aria-hidden="true">
+                <rect width="640" height="360" fill="#070c1a"/>
+                <rect x="36" y="54" width="568" height="260" rx="16" fill="#0b1226" stroke="#3b82f6" stroke-opacity=".45"/>
+                <rect x="58" y="78" width="160" height="72" rx="10" fill="#060a16" stroke="#3b82f6" stroke-opacity=".4"/>
+                <text x="74" y="106" fill="#64748b" font-family="monospace" font-size="11">DRIVES ACTIVE</text>
+                <text x="74" y="134" fill="#60a5fa" font-family="sans-serif" font-weight="bold" font-size="24">JWT + RBAC</text>
+                <rect x="236" y="78" width="166" height="72" rx="10" fill="#060a16" stroke="#8b5cf6" stroke-opacity=".4"/>
+                <text x="252" y="106" fill="#64748b" font-family="monospace" font-size="11">STACK ENGINE</text>
+                <text x="252" y="134" fill="#a78bfa" font-family="sans-serif" font-weight="bold" font-size="20">Spring + Vite</text>
+                <rect x="420" y="78" width="162" height="72" rx="10" fill="#060a16" stroke="#34d399" stroke-opacity=".4"/>
+                <text x="436" y="106" fill="#64748b" font-family="monospace" font-size="11">PERSISTENCE</text>
+                <text x="436" y="134" fill="#34d399" font-family="sans-serif" font-weight="bold" font-size="22">MySQL RDBMS</text>
+                <rect x="58" y="174" width="524" height="118" rx="10" fill="#060a16" stroke="rgba(255,255,255,0.08)"/>
+                <rect x="86" y="232" width="44" height="44" rx="4" fill="#3b82f6"/>
+                <rect x="150" y="210" width="44" height="66" rx="4" fill="#60a5fa"/>
+                <rect x="214" y="196" width="44" height="80" rx="4" fill="#8b5cf6"/>
+                <rect x="278" y="218" width="44" height="58" rx="4" fill="#a78bfa"/>
+                <rect x="342" y="190" width="44" height="86" rx="4" fill="#34d399"/>
+                <text x="415" y="220" fill="#e2e8f0" font-family="monospace" font-size="12">STUDENT -> TPO -> HR</text>
+                <text x="415" y="244" fill="#94a3b8" font-family="monospace" font-size="11">ELIGIBILITY FILTER OK</text>
+                <text x="415" y="266" fill="#34d399" font-family="monospace" font-size="11">PLACEMENT FUNNEL LIVE</text>
+              </svg>
+            </div>
+            <div class="proj-body">
+              <h3>Campus Placement Management System</h3>
+              <p>Full-stack university placement portal with student eligibility tracking, recruiter drives, JWT auth, and role-based workflows.</p>
+              <div class="pill-row"><span class="pill">React (Vite)</span><span class="pill">Spring Boot</span><span class="pill">MySQL</span><span class="pill">JWT / RBAC</span></div>
+              <div><a href="https://github.com/mukesh-chouhan/campus-placement-management-system" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary"><i class="fa-brands fa-github"></i><span>Source Code</span></a></div>
+            </div>
+          </article>
+
+          <!-- Project 3: Campus Assistance Chatbot -->
+          <article class="proj-case">
+            <div class="proj-visual">
+              <span class="proj-idx-badge">03 // NLP-AGENT</span>
+              <span class="proj-date-badge">Sep 2025</span>
+              <svg viewBox="0 0 640 360" fill="none" aria-hidden="true">
+                <rect width="640" height="360" fill="#070a18"/>
+                <rect x="44" y="60" width="320" height="48" rx="20" fill="#172554" stroke="#3b82f6"/>
+                <text x="68" y="89" fill="#e0f2fe" font-family="monospace" font-size="13">&gt; Show exam schedule &amp; block B lab timings</text>
+                <rect x="190" y="128" width="404" height="72" rx="18" fill="#1e1b4b" stroke="#8b5cf6"/>
+                <text x="214" y="158" fill="#ede9fe" font-family="monospace" font-size="12">NLP INTENT: ACADEMIC_TIMETABLE [HIBERNATE QUERY OK]</text>
+                <text x="214" y="182" fill="#c4b5fd" font-family="sans-serif" font-size="13">Found 3 verified department timetable records via Java ORM.</text>
+                <rect x="44" y="226" width="550" height="86" rx="14" fill="#050814" stroke="rgba(59,130,246,0.35)"/>
+                <polyline points="72,272 130,256 188,284 246,246 304,274 362,250 420,280 478,254 550,268" stroke="#60a5fa" stroke-width="2.5" fill="none"/>
+                <text x="72" y="298" fill="#64748b" font-family="monospace" font-size="11">PYTHON NLP PIPELINE &lt;--&gt; JAVA HIBERNATE PERSISTENCE BRIDGE</text>
+              </svg>
+            </div>
+            <div class="proj-body">
+              <h3>Campus Assistance Chatbot</h3>
+              <p>Conversational AI academic assistant pairing Python NLP intent parsing with a resilient Java + Hibernate ORM backend.</p>
+              <div class="pill-row"><span class="pill">Python</span><span class="pill">Java</span><span class="pill">Hibernate</span><span class="pill">NLP</span></div>
+              <div><a href="https://github.com/mukesh-chouhan/Campus-assisstance-chatbot" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary"><i class="fa-brands fa-github"></i><span>Source Code</span></a></div>
+            </div>
+          </article>
+
+          <!-- Project 4: AI-Based Real-Time Cyber Risk Assessment -->
+          <article class="proj-case">
+            <div class="proj-visual">
+              <span class="proj-idx-badge">04 // THREAT-ML</span>
+              <span class="proj-date-badge">Jun 2026</span>
+              <svg viewBox="0 0 640 360" fill="none" aria-hidden="true">
+                <rect width="640" height="360" fill="#060b16"/>
+                <circle cx="195" cy="185" r="105" stroke="#3b82f6" stroke-opacity=".35" stroke-width="1.5"/>
+                <circle cx="195" cy="185" r="70" stroke="#8b5cf6" stroke-opacity=".45" stroke-width="1.5"/>
+                <circle cx="195" cy="185" r="35" stroke="#34d399" stroke-opacity=".6" stroke-width="1.5"/>
+                <line x1="195" y1="80" x2="195" y2="290" stroke="#3b82f6" stroke-opacity=".25"/>
+                <line x1="90" y1="185" x2="300" y2="185" stroke="#3b82f6" stroke-opacity=".25"/>
+                <polygon points="195,104 268,162 240,255 135,232 128,150" fill="rgba(59,130,246,0.22)" stroke="#60a5fa" stroke-width="2"/>
+                <rect x="336" y="72" width="268" height="224" rx="14" fill="#0a1226" stroke="#3b82f6" stroke-opacity=".45"/>
+                <text x="358" y="106" fill="#93c5fd" font-family="monospace" font-size="12">ML RISK CLASSIFIER</text>
+                <polyline points="358,210 398,198 432,144 468,186 508,128 548,176 584,160" stroke="#8b5cf6" stroke-width="2.5" fill="none"/>
+                <text x="358" y="268" fill="#34d399" font-family="monospace" font-size="12">TELEMETRY STREAM :: STREAMLIT</text>
+              </svg>
+            </div>
+            <div class="proj-body">
+              <h3>AI-Based Real-Time Cyber Risk Assessment</h3>
+              <p>Interactive Streamlit risk scoring workspace applying supervised ML models to classify network anomalies and threat exposure.</p>
+              <div class="pill-row"><span class="pill">Python</span><span class="pill">Streamlit</span><span class="pill">Machine Learning</span><span class="pill">Cyber Risk</span></div>
+              <div><a href="https://github.com/mukesh-chouhan/AI-Based-Cyber-Risk-Assesment-MA" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary"><i class="fa-brands fa-github"></i><span>View Repository</span></a></div>
+            </div>
+          </article>
+
+          <!-- Project 5: Advanced Text Encryption Suite -->
+          <article class="proj-case">
+            <div class="proj-visual">
+              <span class="proj-idx-badge">05 // AES-RSA</span>
+              <span class="proj-date-badge">Jul 2026</span>
+              <svg viewBox="0 0 640 360" fill="none" aria-hidden="true">
+                <rect width="640" height="360" fill="#070a15"/>
+                <rect x="46" y="92" width="180" height="170" rx="14" fill="#0c152c" stroke="#3b82f6"/>
+                <text x="136" y="150" fill="#f8fafc" font-family="monospace" font-size="14" text-anchor="middle">PLAINTEXT</text>
+                <text x="136" y="182" fill="#94a3b8" font-family="monospace" font-size="11" text-anchor="middle">UTF-8 PAYLOAD</text>
+                <rect x="256" y="122" width="128" height="110" rx="16" fill="#1a1238" stroke="#8b5cf6" stroke-width="2"/>
+                <text x="320" y="172" fill="#ddd6fe" font-family="monospace" font-size="13" text-anchor="middle">AES + RSA</text>
+                <text x="320" y="196" fill="#a78bfa" font-family="monospace" font-size="11" text-anchor="middle">HYBRID KEY</text>
+                <rect x="414" y="92" width="180" height="170" rx="14" fill="#0c152c" stroke="#34d399"/>
+                <text x="504" y="150" fill="#a7f3d0" font-family="monospace" font-size="14" text-anchor="middle">CIPHERTEXT</text>
+                <text x="504" y="182" fill="#6ee7b7" font-family="monospace" font-size="11" text-anchor="middle">8F9A..D41E</text>
+                <path d="M226 177 H256 M384 177 H414" stroke="#60a5fa" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="proj-body">
+              <h3>Advanced Text Encryption Suite</h3>
+              <p>Desktop encryption utility built with CustomTkinter combining symmetric AES and asymmetric RSA key-wrapping primitives.</p>
+              <div class="pill-row"><span class="pill">Python</span><span class="pill">CustomTkinter</span><span class="pill">Cryptography</span><span class="pill">AES / RSA</span></div>
+              <div><a href="https://github.com/mukesh-chouhan/Advanced-Text-Encryption-Suite" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary"><i class="fa-brands fa-github"></i><span>View Repository</span></a></div>
+            </div>
+          </article>
+
+          <!-- Project 6: PIXELCRYPT — Image Encryption & Manipulation -->
+          <article class="proj-case">
+            <div class="proj-visual">
+              <span class="proj-idx-badge">06 // PIXEL-XOR</span>
+              <span class="proj-date-badge">Python Tool</span>
+              <svg viewBox="0 0 640 360" fill="none" aria-hidden="true">
+                <rect width="640" height="360" fill="#060914"/>
+                <g transform="translate(64 82)">
+                  <rect width="176" height="176" rx="12" fill="#0e1936" stroke="#3b82f6"/>
+                  <rect x="26" y="26" width="54" height="54" fill="#3b82f6"/><rect x="96" y="26" width="54" height="54" fill="#60a5fa"/>
+                  <rect x="26" y="96" width="54" height="54" fill="#8b5cf6"/><rect x="96" y="96" width="54" height="54" fill="#34d399"/>
+                </g>
+                <text x="320" y="176" fill="#e2e8f0" font-family="monospace" font-size="14" text-anchor="middle">NUMPY</text>
+                <text x="320" y="198" fill="#93c5fd" font-family="monospace" font-size="12" text-anchor="middle">XOR + SWAP</text>
+                <g transform="translate(400 82)">
+                  <rect width="176" height="176" rx="12" fill="#0d1328" stroke="#8b5cf6"/>
+                  <rect x="22" y="22" width="24" height="24" fill="#8b5cf6" opacity=".8"/><rect x="54" y="34" width="24" height="24" fill="#34d399" opacity=".6"/>
+                  <rect x="92" y="24" width="24" height="24" fill="#3b82f6" opacity=".9"/><rect x="128" y="48" width="24" height="24" fill="#a78bfa" opacity=".7"/>
+                  <rect x="34" y="88" width="24" height="24" fill="#60a5fa" opacity=".7"/><rect x="78" y="102" width="24" height="24" fill="#8b5cf6" opacity=".9"/>
+                  <rect x="116" y="84" width="24" height="24" fill="#34d399" opacity=".8"/><rect x="52" y="128" width="24" height="24" fill="#3b82f6" opacity=".6"/>
+                </g>
+              </svg>
+            </div>
+            <div class="proj-body">
+              <h3>PIXELCRYPT — Image Encryption &amp; Manipulation</h3>
+              <p>Reversible pixel-level image obfuscation engine performing array swaps and bitwise RGB pixel encryption via NumPy and Pillow.</p>
+              <div class="pill-row"><span class="pill">Python</span><span class="pill">NumPy</span><span class="pill">Pillow</span><span class="pill">Image Encryption</span></div>
+              <div><a href="https://github.com/mukesh-chouhan/SCT_CS_2" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary"><i class="fa-brands fa-github"></i><span>View Repository</span></a></div>
+            </div>
+          </article>
+
+          <!-- Project 7: ProtonCipher — Text Shift & Cipher Utility -->
+          <article class="proj-case">
+            <div class="proj-visual">
+              <span class="proj-idx-badge">07 // CLI-CIPHER</span>
+              <span class="proj-date-badge">CLI Utility</span>
+              <svg viewBox="0 0 640 360" fill="none" aria-hidden="true">
+                <rect width="640" height="360" fill="#060812"/>
+                <rect x="46" y="54" width="548" height="252" rx="14" fill="#090e1c" stroke="#3b82f6" stroke-opacity=".5"/>
+                <circle cx="80" cy="82" r="6" fill="#ef4444"/><circle cx="102" cy="82" r="6" fill="#f59e0b"/><circle cx="124" cy="82" r="6" fill="#34d399"/>
+                <text x="72" y="132" fill="#93c5fd" font-family="monospace" font-size="14">$ python protoncipher.py --mode encrypt --shift 13</text>
+                <text x="72" y="168" fill="#cbd5e1" font-family="monospace" font-size="13">&gt; INPUT : "CYBER_DEFENSE_2026"</text>
+                <text x="72" y="204" fill="#a78bfa" font-family="monospace" font-size="13">&gt; OUTPUT: "PLORE_QRSRASR_2026"</text>
+                <text x="72" y="252" fill="#34d399" font-family="monospace" font-size="12">[STATUS] REVERSIBLE CAESAR SHIFT STREAM VERIFIED</text>
+              </svg>
+            </div>
+            <div class="proj-body">
+              <h3>ProtonCipher — Text Shift &amp; Cipher Utility</h3>
+              <p>Fast command-line classical cryptography engine supporting deterministic forward and reverse character shift transforms.</p>
+              <div class="pill-row"><span class="pill">Python</span><span class="pill">Cybersecurity</span><span class="pill">Caesar Cipher</span><span class="pill">CLI</span></div>
+              <div><a href="https://github.com/mukesh-chouhan/SCT_CS_1" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary"><i class="fa-brands fa-github"></i><span>View Repository</span></a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · CERTIFICATIONS GALLERY -->
+    <section class="sec" id="certifications">
+      <div class="wrap">
+        <div class="chapter-banner">
+          <div class="sec-kicker">07 // Verified Credentials</div>
+          <h2 class="giant-title" data-kinetic="slide">CREDENTIALS</h2>
+          <p class="sec-subtitle">Actual certificate previews across cloud, agentic AI, cybersecurity, and ethical hacking. Click any credential to inspect full resolution and open its PDF.</p>
+        </div>
+
+        <div class="certs-grid" id="certs-grid">
+          <button type="button" class="cert-card" data-cert="aws" data-reveal="up">
+            <div class="cert-thumb"><img src="certs/aws_cert.png" alt="AWS Cloud Practitioner Essentials Certificate" loading="lazy"></div>
+            <div class="cert-meta-row"><span>AWS</span><span class="cert-verified">Verified</span></div>
+            <div><h3>AWS Cloud Practitioner Essentials</h3><div class="cert-issuer">Amazon Web Services</div></div>
+            <span class="cert-open-hint">Preview &amp; PDF <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </button>
+
+          <button type="button" class="cert-card" data-cert="oracle" data-reveal="up">
+            <div class="cert-thumb"><img src="certs/oracle_cert.jpg" alt="Oracle Agentic AI Foundations Associate Certificate" loading="lazy"></div>
+            <div class="cert-meta-row"><span>ORACLE</span><span class="cert-verified">Verified</span></div>
+            <div><h3>Agentic AI Certified Foundations Associate</h3><div class="cert-issuer">Oracle University</div></div>
+            <span class="cert-open-hint">Preview &amp; PDF <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </button>
+
+          <button type="button" class="cert-card" data-cert="hackviser" data-reveal="up">
+            <div class="cert-thumb"><img src="certs/hackviser_cert.jpg" alt="Hackviser Cybersecurity Foundations CORE Certificate" loading="lazy"></div>
+            <div class="cert-meta-row"><span>HACKVISER</span><span class="cert-verified">HV-CORE</span></div>
+            <div><h3>Certified Cybersecurity Foundations (CORE)</h3><div class="cert-issuer">Hackviser</div></div>
+            <span class="cert-open-hint">Preview &amp; PDF <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </button>
+
+          <button type="button" class="cert-card" data-cert="tata" data-reveal="up">
+            <div class="cert-thumb"><img src="certs/tata_cert.png" alt="TATA Group Forage Cybersecurity Job Simulation Certificate" loading="lazy"></div>
+            <div class="cert-meta-row"><span>TATA // FORAGE</span><span class="cert-verified">Verified</span></div>
+            <div><h3>Cybersecurity Analyst Job Simulation</h3><div class="cert-issuer">TATA Group &amp; Forage</div></div>
+            <span class="cert-open-hint">Preview &amp; PDF <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </button>
+
+          <button type="button" class="cert-card" data-cert="infosys-cyber" data-reveal="up">
+            <div class="cert-thumb"><img src="certs/infosys_cyber_cert.png" alt="Infosys Springboard Cyber Security Certificate" loading="lazy"></div>
+            <div class="cert-meta-row"><span>INFOSYS</span><span class="cert-verified">Springboard</span></div>
+            <div><h3>Cyber Security &amp; Applied Ethical Hacking</h3><div class="cert-issuer">Infosys Springboard</div></div>
+            <span class="cert-open-hint">Preview &amp; PDF <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </button>
+
+          <button type="button" class="cert-card" data-cert="infosys-ethical" data-reveal="up">
+            <div class="cert-thumb"><img src="certs/infosys_ethical_cert.png" alt="Infosys Ethical Hacking Case Studies Certificate" loading="lazy"></div>
+            <div class="cert-meta-row"><span>INFOSYS</span><span class="cert-verified">Springboard</span></div>
+            <div><h3>Complete Ethical Hacking with Case Studies</h3><div class="cert-issuer">Infosys Springboard</div></div>
+            <span class="cert-open-hint">Preview &amp; PDF <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </button>
+
+          <button type="button" class="cert-card" data-cert="infosys-mastering" data-reveal="up">
+            <div class="cert-thumb"><img src="certs/infosys_mastering_ethical_cert.png" alt="Infosys Mastering Ethical Hacking Certificate" loading="lazy"></div>
+            <div class="cert-meta-row"><span>INFOSYS</span><span class="cert-verified">Springboard</span></div>
+            <div><h3>Mastering Ethical Hacking</h3><div class="cert-issuer">Infosys Springboard</div></div>
+            <span class="cert-open-hint">Preview &amp; PDF <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </button>
+
+          <button type="button" class="cert-card" data-cert="infosys-tactics" data-reveal="up">
+            <div class="cert-thumb"><img src="certs/infosys_hacker_tactics_cert.png" alt="Infosys Cyber Security Hacker Tactics Certificate" loading="lazy"></div>
+            <div class="cert-meta-row"><span>INFOSYS</span><span class="cert-verified">Springboard</span></div>
+            <div><h3>Cyber Security &amp; Hacker Tactics Awareness</h3><div class="cert-issuer">Infosys Springboard</div></div>
+            <span class="cert-open-hint">Preview &amp; PDF <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 · ACHIEVEMENTS (Featured Naukri Campus Young Turks 2026 + Milestones) -->
+    <section class="sec" id="achievements">
+      <div class="wrap">
+        <div class="chapter-banner">
+          <div class="sec-kicker">08 // Verified Distinction</div>
+          <h2 class="giant-title" data-kinetic="tighten">ACHIEVEMENTS</h2>
+          <p class="sec-subtitle">National competition recognition, academic honors, and documented open-source engineering output.</p>
+        </div>
+
+        <!-- Featured Achievement: Naukri Campus Young Turks 2026 -->
+        <article class="panel yt-featured" id="young-turks-featured" data-reveal="up">
+          <div>
+            <span class="yt-kicker"><i class="fa-solid fa-award" aria-hidden="true"></i> FEATURED CERTIFICATE OF MERIT // 2026</span>
+            <h3>Naukri Campus Young Turks 2026</h3>
+            <p>
+              Awarded the official Certificate of Merit to <strong>Mukesh Chouhan</strong> for ranking in the <strong>97.80 percentile</strong> nationally in the Naukri Campus Young Turks 2026 competition.
+            </p>
+            <div class="yt-meta-grid">
+              <div class="yt-meta-cell"><div class="yt-meta-lbl">Recipient</div><div class="yt-meta-val">Mukesh Chouhan</div></div>
+              <div class="yt-meta-cell"><div class="yt-meta-lbl">Award Date</div><div class="yt-meta-val">19 October 2026</div></div>
+              <div class="yt-meta-cell"><div class="yt-meta-lbl">Achievement</div><div class="yt-meta-val">Certificate of Merit</div></div>
+              <div class="yt-meta-cell"><div class="yt-meta-lbl">Certificate ID</div><div class="yt-meta-val">6acf4d524e85f92659e66611</div></div>
+            </div>
+            <div class="hero-actions">
+              <a href="assets/certificates/naukri-campus-young-turks-2026.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="yt-pdf-btn">
+                <i class="fa-regular fa-file-pdf" aria-hidden="true"></i>
+                <span>Open Official PDF Certificate</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="yt-dial-panel">
+            <svg viewBox="0 0 140 140" width="126" height="126" aria-hidden="true">
+              <circle cx="70" cy="70" r="56" fill="none" stroke="rgba(248,250,252,0.1)" stroke-width="8"/>
+              <circle cx="70" cy="70" r="56" fill="none" stroke="url(#ytGrad)" stroke-width="8" stroke-linecap="round"
+                      stroke-dasharray="344" stroke-dashoffset="16" transform="rotate(-90 70 70)"/>
+              <defs><linearGradient id="ytGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient></defs>
+              <text x="70" y="66" fill="#f8fafc" font-family="sans-serif" font-weight="700" font-size="18" text-anchor="middle">97.80%</text>
+              <text x="70" y="86" fill="#93c5fd" font-family="monospace" font-size="9.5" text-anchor="middle">PERCENTILE</text>
+            </svg>
+            <div class="yt-percentile">97.80%ile</div>
+            <span style="font-family:var(--f-mono);font-size:11.5px;color:var(--text-muted);">NATIONAL MERIT STANDING</span>
+          </div>
+        </article>
+
+        <div class="ach-grid">
+          <article class="panel ach-card" data-reveal="up"><div class="ach-num">10.0</div><h3>Perfect SSC GPA</h3><p>Graduated Bhagyanagar Model High School in May 2020 with a 10.0 / 10.0 Secondary School GPA.</p></article>
+          <article class="panel ach-card" data-reveal="up"><div class="ach-num">08</div><h3>Verified Certifications</h3><p>Credentials across AWS, Oracle Agentic AI, Hackviser CORE, TATA Forage IAM, and Infosys Springboard.</p></article>
+          <article class="panel ach-card" data-reveal="up"><div class="ach-num">03</div><h3>Internship Placements</h3><p>Completed fieldwork with YuvaIntern (NSDC Partner), Cloud Technologies, and Octacomm Technologies.</p></article>
+          <article class="panel ach-card" data-reveal="up"><div class="ach-num">07</div><h3>Open-Source Repositories</h3><p>Public software repositories spanning full-stack Spring Boot/React systems, ML risk scoring, and cryptography.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 · CONTACT -->
+    <section class="sec contact-sec" id="contact">
+      <div class="wrap">
+        <div class="chapter-banner">
+          <div class="sec-kicker">09 // Final Chapter</div>
+          <h2 class="giant-title" data-kinetic="slide">LET'S BUILD SOMETHING</h2>
+          <p class="sec-subtitle">Open to Cybersecurity Analyst, Full-Stack Software Developer, and AI/ML Engineering opportunities.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="panel contact-info" data-reveal="up">
+            <div class="contact-row"><div><div class="contact-label">Email Address</div><div class="contact-value">sabavatmukeshchouhan@gmail.com</div></div><button type="button" class="btn btn-sm btn-primary" id="copy-email-btn">Copy Email</button></div>
+            <div class="contact-row"><div><div class="contact-label">Telephone</div><div class="contact-value">+91-6309739166</div></div><a href="tel:+916309739166" class="btn btn-sm">Call</a></div>
+            <div class="contact-row"><div><div class="contact-label">Location</div><div class="contact-value">Hyderabad, Telangana, India</div></div><span class="role-chip">IST · UTC+5:30</span></div>
+            <div class="hero-actions" style="margin-top:4px;">
+              <a href="https://github.com/mukesh-chouhan" target="_blank" rel="noopener noreferrer" class="btn btn-sm"><i class="fa-brands fa-github"></i><span>GitHub</span></a>
+              <a href="https://www.linkedin.com/in/mukesh-chouhan-a65b12255/" target="_blank" rel="noopener noreferrer" class="btn btn-sm"><i class="fa-brands fa-linkedin"></i><span>LinkedIn</span></a>
+            </div>
+          </div>
+
+          <form class="panel contact-form" id="contact-form" data-reveal="up">
+            <div class="field"><label for="c-name">YOUR NAME</label><input id="c-name" name="name" type="text" placeholder="Jane Recruiter" required></div>
+            <div class="field"><label for="c-subject">SUBJECT</label><input id="c-subject" name="subject" type="text" placeholder="Internship / Software Engineering Opportunity" required></div>
+            <div class="field"><label for="c-message">MESSAGE</label><textarea id="c-message" name="message" rows="3" placeholder="Write your message..." required></textarea></div>
+            <div class="form-actions"><button type="submit" class="btn btn-primary">Open in Email Client (mailto)</button><button type="button" class="btn" id="copy-draft-btn">Copy Draft</button></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <div class="foot-inner">
+        <span>© 2026 Mukesh Chouhan · Three.js 3D TextGeometry, GPU Morphing Particles, GSAP &amp; Lenis</span>
+        <a href="#top">Back to Top ↑</a>
+      </div>
     </footer>
+  </main>
 
-    <!-- Form Success Modal -->
-    <div class="modal-backdrop" id="modal-backdrop">
-        <div class="modal-box glass-card">
-            <div class="modal-icon"><i class="fa-solid fa-circle-check"></i></div>
-            <h3>Message Sent Successfully!</h3>
-            <p>Thank you for reaching out, Mukesh will respond to your message shortly.</p>
-            <button class="btn btn-primary btn-sm" onclick="closeContactAlert()">Close</button>
-        </div>
+  <!-- Certificate & Internship Lightbox Modals -->
+  <div class="modal-backdrop" id="cert-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-head"><div><h3 id="cert-modal-title">Certificate Title</h3><p class="modal-sub" id="cert-modal-meta">Issuer · Date</p></div><button type="button" class="modal-close" id="cert-modal-close" aria-label="Close Certificate Modal">✕</button></div>
+      <div class="modal-media" id="cert-modal-media"><div class="modal-skeleton"></div><img id="cert-modal-img" src="" alt=""></div>
+      <p id="cert-modal-summary" style="margin:12px 0 8px;color:var(--text-muted);font-size:.93rem;"></p>
+      <div class="pill-row" id="cert-modal-skills"></div>
+      <div class="modal-foot"><a id="cert-modal-pdf" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Open Original PDF</a><a id="cert-modal-verify" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">Verify Credential</a></div>
     </div>
+  </div>
 
-    <!-- Interactive Certificate Detail Modal -->
-    <div class="modal-backdrop" id="cert-modal-backdrop">
-        <div class="modal-box cert-modal-box glass-card">
-            <button type="button" class="modal-close-btn" id="cert-modal-close-btn" onclick="closeCertModal()"><i class="fa-solid fa-xmark"></i></button>
-            
-            <div class="cert-modal-header">
-                <div class="cert-modal-icon-wrap" id="cert-modal-icon"></div>
-                <div>
-                    <h3 id="cert-modal-title">Certificate Title</h3>
-                    <p class="cert-issuer" id="cert-modal-issuer">Issuing Organization</p>
-                </div>
-            </div>
-
-            <div class="cert-modal-body">
-                <!-- Clear Certificate Image Document -->
-                <div class="cert-image-frame" id="cert-image-container">
-                    <img src="certs/aws_cert.png" alt="Official Certificate Image Document" id="cert-modal-img" class="cert-modal-image">
-                </div>
-
-                <div class="cert-info-pills">
-                    <div class="cert-info-pill">
-                        <i class="fa-regular fa-calendar"></i>
-                        <span id="cert-modal-date">Issue Date</span>
-                    </div>
-                    <div class="cert-info-pill pill-verified">
-                        <i class="fa-solid fa-circle-check"></i>
-                        <span>100% Authentic PDF Proof</span>
-                    </div>
-                </div>
-
-                <div class="cert-skills-section">
-                    <h4>Validated Skills & Technologies:</h4>
-                    <div class="cert-tags-container" id="cert-modal-skills"></div>
-                </div>
-
-                <p class="cert-summary" id="cert-modal-summary"></p>
-
-                <div class="modal-action-buttons">
-                    <a href="certs/aws_cert.pdf" target="_blank" class="btn btn-primary btn-glow" id="cert-modal-pdf-btn">
-                        <i class="fa-solid fa-file-pdf"></i>
-                        <span>Open / Download Original PDF</span>
-                    </a>
-                    <a href="https://verify.onwingspan.com" target="_blank" class="btn btn-secondary" id="cert-modal-verify-btn">
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                        <span>Verify Online</span>
-                    </a>
-                </div>
-            </div>
-        </div>
+  <div class="modal-backdrop" id="intern-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="intern-modal-title" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-head"><div><h3 id="intern-modal-title">Internship Proof</h3><p class="modal-sub" id="intern-modal-meta">Company · Meta</p></div><button type="button" class="modal-close" id="intern-modal-close" aria-label="Close Internship Modal">✕</button></div>
+      <div class="modal-media" id="intern-modal-media"><div class="modal-skeleton"></div><img id="intern-modal-img" src="" alt=""></div>
+      <blockquote id="intern-modal-quote" style="margin:12px 0 0;padding-left:12px;border-left:2px solid var(--blue);color:var(--text-muted);font-style:italic;font-size:.93rem;"></blockquote>
+      <div class="modal-foot"><a id="intern-modal-pdf" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Open Official PDF</a><a id="intern-modal-verify" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">Issuer Reference</a></div>
     </div>
+  </div>
 
-    <!-- Dynamic Internship Certificate Proof Modal -->
-    <div class="modal-backdrop" id="intern-modal-backdrop">
-        <div class="modal-box cert-modal-box glass-card">
-            <button type="button" class="modal-close-btn" id="intern-modal-close-btn" onclick="closeInternProofModal()"><i class="fa-solid fa-xmark"></i></button>
-            
-            <div class="cert-modal-header">
-                <div class="cert-modal-icon-wrap analyst">
-                    <i class="fa-solid fa-file-contract"></i>
-                </div>
-                <div>
-                    <h3 id="intern-modal-title">Certificate of Internship</h3>
-                    <p class="cert-issuer" id="intern-modal-company">Company</p>
-                </div>
-            </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-message">Action completed</span></div>
 
-            <div class="cert-modal-body">
-                <div class="cert-image-frame">
-                    <img src="certs/yuvaintern_cert.png" alt="Internship Certificate Document" id="intern-modal-img" class="cert-modal-image">
-                </div>
-
-                <div class="cert-info-pills">
-                    <div class="cert-info-pill">
-                        <i class="fa-solid fa-id-badge"></i>
-                        <span id="intern-modal-meta">ID / Meta</span>
-                    </div>
-                    <div class="cert-info-pill pill-verified">
-                        <i class="fa-solid fa-circle-check"></i>
-                        <span>Verified Experience Proof</span>
-                    </div>
-                </div>
-
-                <p class="cert-summary" id="intern-modal-quote" style="font-style: italic; color: #94a3b8; margin-top: 5px;"></p>
-
-                <div class="modal-action-buttons">
-                    <a href="certs/yuvaintern_cert.pdf" target="_blank" class="btn btn-primary btn-glow" id="intern-modal-pdf-btn">
-                        <i class="fa-solid fa-file-pdf"></i>
-                        <span>Open Official Internship PDF</span>
-                    </a>
-                    <a href="https://www.linkedin.com/in/mukesh-chouhan-a65b12255/" target="_blank" class="btn btn-secondary" id="intern-modal-verify-btn">
-                        <i class="fa-brands fa-linkedin-in"></i>
-                        <span>Verify Experience on LinkedIn</span>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- External Libraries -->
-    <script src="https://cdn.jsdelivr.net/npm/lenis@1.0.42/dist/lenis.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
-
-    <!-- Custom App Script -->
-    <script src="script.js"></script>
+  <!-- Local Classic Scripts (Work identically over HTTP, HTTPS, localhost & file://) -->
+  <script src="assets/three/three.min.js"></script>
+  <script src="assets/three/FontLoader.umd.js"></script>
+  <script src="assets/three/TextGeometry.umd.js"></script>
+  <script src="assets/three/helvetiker_bold.typeface.js"></script>
+  <script src="assets/vendor/lenis.min.js"></script>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="hero-3d.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
