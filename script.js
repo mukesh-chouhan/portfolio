@@ -407,13 +407,20 @@ window.internData = {
 
         // Projects Pinned Horizontal Case Study Track (Desktop >= 961px only)
         const track = document.getElementById('projects-track');
+        const viewport = document.getElementById('projects-pin-viewport');
         const pinSection = document.getElementById('projects');
         const counterEl = document.getElementById('projects-counter');
         if (track && pinSection) {
+            const totalCases = track.querySelectorAll('.proj-case').length || 8;
+            if (counterEl) counterEl.textContent = 'CASE 01 / ' + String(totalCases).padStart(2, '0');
             const mm = gsap.matchMedia();
             mm.add('(min-width: 961px)', () => {
+                const getTravel = () => {
+                    const vw = (viewport && viewport.clientWidth) ? viewport.clientWidth : Math.min(window.innerWidth - 136, 1280);
+                    return -Math.max(0, track.scrollWidth - vw);
+                };
                 const tween = gsap.to(track, {
-                    x: () => -(track.scrollWidth - Math.min(window.innerWidth - 96, 1280)),
+                    x: getTravel,
                     ease: 'none',
                     scrollTrigger: {
                         trigger: pinSection,
@@ -422,11 +429,11 @@ window.internData = {
                         anticipatePin: 1,
                         invalidateOnRefresh: true,
                         start: 'top top+=40',
-                        end: () => '+=' + Math.max(800, track.scrollWidth - window.innerWidth * 0.5),
+                        end: () => '+=' + Math.max(960, track.scrollWidth - window.innerWidth * 0.45),
                         onUpdate: self => {
                             if (!counterEl) return;
-                            const idx = Math.min(7, Math.max(1, Math.round(self.progress * 6) + 1));
-                            counterEl.textContent = `CASE 0${idx} / 07`;
+                            const idx = Math.min(totalCases, Math.max(1, Math.round(self.progress * (totalCases - 1)) + 1));
+                            counterEl.textContent = 'CASE ' + String(idx).padStart(2, '0') + ' / ' + String(totalCases).padStart(2, '0');
                         }
                     }
                 });
@@ -565,18 +572,124 @@ window.internData = {
         if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') lastFocusedEl.focus();
     };
 
+    const projectHighlights = {
+        'sec-arch': [
+            'Enforces role-based access control (RBAC) and JWT validation across educator and student API boundaries.',
+            'Separates public course metadata from authenticated streaming/content endpoints behind session guards.',
+            'Full-stack Java + Spring Boot security services paired with a structured React frontend.'
+        ],
+        'campus-placement': [
+            'Supports separate Student, Training & Placement Officer (TPO), and Recruiter workflows with JWT/RBAC.',
+            'Automates eligibility filtering, recruiter drive scheduling, and application pipeline tracking.',
+            'Backed by normalized MySQL relational schemas and a React (Vite) + Spring Boot stack.'
+        ],
+        'campus-chatbot': [
+            'Parses student academic queries via Python NLP intent classification and entity routing.',
+            'Connects NLP query outputs to a persistent Java + Hibernate ORM academic records layer.',
+            'Answers timetable, lab schedule, and campus information requests with structured database lookups.'
+        ],
+        'cyber-risk-ml': [
+            'Applies supervised machine learning classifiers to score network anomalies and security posture.',
+            'Interactive Streamlit workspace visualizing telemetry distributions and predicted risk levels.',
+            'Automates feature preprocessing and model inference on tabular network/security inputs.'
+        ],
+        'text-encryption': [
+            'Combines symmetric AES payload encryption with asymmetric RSA key-wrapping primitives.',
+            'Built as a responsive desktop cryptographic GUI using Python CustomTkinter and cryptography.',
+            'Supports key generation, reversible ciphertext inspection, and local encryption workflows.'
+        ],
+        'pixelcrypt': [
+            'Performs deterministic pixel array permutations and bitwise RGB XOR transformations via NumPy and Pillow.',
+            'Reconstructs original images losslessly using matching decryption keys and inverse swaps.',
+            'Demonstrates spatial image obfuscation resilient to casual visual inspection.'
+        ],
+        'protoncipher': [
+            'Lightweight CLI cipher utility implementing reversible forward and reverse character shift transforms.',
+            'Supports deterministic key offsets across mixed-case alphabetic streams and symbols.',
+            'Designed for fast command-line testing and foundational cryptography demonstrations.'
+        ],
+        'sentinel-x': [
+            'Ingests multi-format Linux syslog/SSHD/sudo, Windows Security Events, and JSON/NDJSON with strict UTC validation.',
+            'Correlates multi-strategy brute-force, password spraying, privilege escalation, and outbound transfers mapped to MITRE ATT&CK (T1110, T1078, T1548, T1059, T1041).',
+            'Delivers an Argon2id + JWT RBAC React/TypeScript SOC dashboard, advisory AI triage (with offline fallback & secret redaction), and ReportLab PDF reports.'
+        ]
+    };
+
+    window.openProjectModal = function (btnEl) {
+        const card = btnEl.closest('.proj-case');
+        const backdrop = document.getElementById('proj-modal-backdrop');
+        if (!card || !backdrop) return;
+        lastFocusedEl = btnEl || document.activeElement;
+
+        const key = btnEl.dataset.project;
+        const idxBadge = card.querySelector('.proj-idx-badge')?.textContent || '';
+        const dateBadge = card.querySelector('.proj-date-badge')?.textContent || '';
+        const title = card.querySelector('.proj-body h3')?.textContent || '';
+        const desc = card.querySelector('.proj-body p')?.textContent || '';
+        const repoHref = card.querySelector('.proj-repo-link')?.getAttribute('href') || 'https://github.com/mukesh-chouhan';
+
+        document.getElementById('proj-modal-title').textContent = title;
+        document.getElementById('proj-modal-meta').textContent = `${idxBadge} · ${dateBadge}`;
+        document.getElementById('proj-modal-summary').textContent = desc;
+
+        const visualHost = document.getElementById('proj-modal-visual');
+        const cardSvg = card.querySelector('.proj-visual svg');
+        visualHost.innerHTML = '';
+        if (cardSvg) visualHost.appendChild(cardSvg.cloneNode(true));
+
+        const listEl = document.getElementById('proj-modal-highlights');
+        listEl.innerHTML = '';
+        (projectHighlights[key] || []).forEach(line => {
+            const li = document.createElement('li');
+            li.textContent = line;
+            listEl.appendChild(li);
+        });
+
+        const pillsHost = document.getElementById('proj-modal-pills');
+        pillsHost.innerHTML = '';
+        card.querySelectorAll('.pill-row .pill').forEach(p => {
+            const sp = document.createElement('span');
+            sp.className = 'pill';
+            sp.textContent = p.textContent;
+            pillsHost.appendChild(sp);
+        });
+
+        const repoBtn = document.getElementById('proj-modal-repo');
+        repoBtn.href = repoHref;
+
+        backdrop.classList.add('open');
+        backdrop.setAttribute('aria-hidden', 'false');
+        lockPageScroll(true);
+        document.getElementById('proj-modal-close').focus();
+    };
+    window.closeProjectModal = function () {
+        const backdrop = document.getElementById('proj-modal-backdrop');
+        if (!backdrop || !backdrop.classList.contains('open')) return;
+        backdrop.classList.remove('open');
+        backdrop.setAttribute('aria-hidden', 'true');
+        lockPageScroll(false);
+        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') lastFocusedEl.focus();
+    };
+
     function bindInteractions() {
         document.querySelectorAll('[data-cert]').forEach(btn => btn.addEventListener('click', () => window.openCertModal(btn.dataset.cert, btn)));
         document.querySelectorAll('[data-intern]').forEach(btn => btn.addEventListener('click', () => window.openInternModal(btn.dataset.intern, btn)));
+        document.querySelectorAll('[data-project]').forEach(btn => btn.addEventListener('click', () => window.openProjectModal(btn)));
         const cc = document.getElementById('cert-modal-close');
         const ic = document.getElementById('intern-modal-close');
+        const pc = document.getElementById('proj-modal-close');
+        const pd = document.getElementById('proj-modal-done');
         const cb = document.getElementById('cert-modal-backdrop');
         const ib = document.getElementById('intern-modal-backdrop');
+        const pb = document.getElementById('proj-modal-backdrop');
         if (cc) cc.addEventListener('click', window.closeCertModal);
         if (ic) ic.addEventListener('click', window.closeInternProofModal);
+        if (pc) pc.addEventListener('click', window.closeProjectModal);
+        if (pd) pd.addEventListener('click', window.closeProjectModal);
         if (cb) cb.addEventListener('click', e => { if (e.target === cb) window.closeCertModal(); });
         if (ib) ib.addEventListener('click', e => { if (e.target === ib) window.closeInternProofModal(); });
-        document.addEventListener('keydown', e => { if (e.key === 'Escape') { window.closeCertModal(); window.closeInternProofModal(); } });
+        if (pb) pb.addEventListener('click', e => { if (e.target === pb) window.closeProjectModal(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') { window.closeCertModal(); window.closeInternProofModal(); window.closeProjectModal(); } });
 
         // Skills Filter Tabs
         const tabs = document.querySelectorAll('.skill-tab');
